@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="handbook">
+  <title>市民活動・NPO相談対応ハンドブック｜相談員用リファレンス</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Semantic */
+      --positive: #00703c;
+      --warning: #b54708;
+      --focus: #ffdd00;
+
+      /* Fonts */
+      --font-headline: 'Noto Sans JP', 'Public Sans', sans-serif;
+      --font-body: 'Noto Sans JP', 'Public Sans', sans-serif;
+      --font-label: 'Noto Sans JP', 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --error-rule: 5px solid var(--error);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus treatment (Handbook yellow focus) */
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+
+    /* Top Index Header */
+    .index-header {
+      border-top: var(--top-index-rule);
+      border-bottom: 1px solid var(--on-surface);
+      padding: var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .index-meta {
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .hero-block {
+      padding: var(--space-md) 0 var(--space-sm) 0;
+      border-bottom: 2px solid var(--outline);
+    }
+
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 var(--space-sm) 0;
+      letter-spacing: 0;
+      color: var(--on-surface);
+    }
+
+    .hero-lead {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 70ch;
+      color: var(--on-surface);
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+    }
+
+    .toc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) 0;
+      font-weight: 700;
+      font-size: var(--body-size);
+    }
+
+    /* KPI Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-panel {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Control / Filter Bar */
+    .search-section {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 280px;
+    }
+
+    .field-label {
+      font-weight: 700;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+    }
+
+    .field-hint {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 100%;
+    }
+
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea-input {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* Grounded Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      box-shadow: var(--button-ground);
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: var(--tertiary);
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .button--secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      box-shadow: var(--button-ground-secondary);
+    }
+
+    .button--secondary:hover {
+      background: var(--surface-container-high);
+    }
+
+    .button--secondary[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    .button--compact {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Category Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+
+    .filter-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    .filter-count {
+      font-variant-numeric: tabular-nums;
+      opacity: 0.85;
+      font-weight: 500;
+    }
+
+    /* Main Asymmetric Workspace Grid (2/3 main + 1/3 aside) */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .main-column {
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .side-column {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Section Headings */
+    .section-head {
+      border-top: 3px solid var(--outline);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Status Tag */
+    .status-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      line-height: 1.2;
+    }
+
+    .status-tag--neutral {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Step Badge */
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Q&A Entry List (Ruled Handbook Style) */
+    .qa-list {
+      display: grid;
+      gap: 0;
+      border-top: 2px solid var(--outline);
+    }
+
+    .qa-item {
+      container-type: inline-size;
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0;
+    }
+
+    @container (max-width: 520px) {
+      .qa-header {
+        flex-direction: column;
+      }
+      .qa-body {
+        padding-left: 0;
+      }
+    }
+
+    .qa-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .qa-title-group {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex: 1;
+    }
+
+    .qa-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-xs);
+    }
+
+    .qa-question-btn {
+      background: none;
+      border: 0;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      line-height: 1.35;
+      display: block;
+      width: 100%;
+    }
+
+    .qa-question-btn:hover {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .qa-summary {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 68ch;
+    }
+
+    .qa-controls {
+      display: flex;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .qa-body {
+      margin-top: var(--space-md);
+      padding-left: calc(30px + var(--space-md));
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .qa-body[hidden] {
+      display: none;
+    }
+
+    .inset-box {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .inset-box-title {
+      font-weight: 800;
+      font-size: var(--body-size);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    .checklist-ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .checklist-label {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    .checklist-input {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-text.is-checked {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    .answer-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .answer-list li {
+      line-height: 1.6;
+    }
+
+    .two-col-detail {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+    }
+
+    .detail-block-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .detail-block-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    .related-cases-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Side Column Panels (Triage & Counselor Notepad) */
+    .side-panel {
+      border-top: 4px solid var(--primary);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xs);
+    }
+
+    .stage-btn {
+      background: var(--background);
+      border: 2px solid var(--outline-variant);
+      padding: var(--space-sm);
+      min-height: 44px;
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.3;
+    }
+
+    .stage-btn:hover {
+      border-color: var(--outline);
+    }
+
+    .stage-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--tertiary);
+    }
+
+    .triage-output {
+      background: var(--background);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .pinned-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .pinned-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.875rem;
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--positive);
+      margin: 0;
+      min-height: 1.25em;
+    }
+
+    .inline-feedback.is-error {
+      background: var(--background);
+      border-left: var(--error-rule);
+      padding: var(--space-xs) var(--space-sm);
+      color: var(--error);
+    }
+
+    /* Ruled Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: 2px solid var(--outline);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+
+    th {
+      font-weight: 800;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--outline);
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Chart Panel */
+    .chart-panel {
+      border-top: 3px solid var(--outline);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .chart-container {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+
+    /* Case Archive */
+    .case-row-btn {
+      background: none;
+      border: 0;
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      text-align: left;
+      font-weight: 700;
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .case-row-btn:hover {
+      text-decoration-thickness: 3px;
+    }
+
+    .case-detail-panel {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-md);
+      margin-top: var(--space-xs);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 2px solid var(--outline);
+      padding: var(--space-lg) 0 var(--space-xl) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .qa-body {
+        padding-left: 0;
+      }
+      .qa-header {
+        flex-direction: column;
+      }
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Index Header -->
+    <header>
+      <div class="index-header">
+        <span>市民活動サポートセンター 相談窓口マニュアル</span>
+        <span class="index-meta">収録：H26〜R6相談記録（54件）＋ TVAC専門Q&amp;A（5領域）</span>
+      </div>
+
+      <div class="hero-block">
+        <h1>市民活動・NPO相談対応ハンドブック</h1>
+        <p class="hero-lead">
+          相談員が窓口対応中にすぐ参照できるよう、代表的な12の相談テーマに対する「聞き取りポイント」「回答の要点」「案内可能な庁内課・制度・ツール」および全59件の収録事例を体系化しました。
+        </p>
+        <nav aria-label="ページ内目次" class="toc-row">
+          <a href="#sec-qa">01 代表的なQ&amp;A（12テーマ）</a>
+          <a href="#sec-directory">02 案内先窓口・制度早見表</a>
+          <a href="#sec-analytics">03 相談傾向データ</a>
+          <a href="#sec-archive">04 窓口相談ケースアーカイブ</a>
+          <a href="#sec-counselor-tools">05 聞き取りナビ＆メモ</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Key Figures Row -->
+    <section aria-label="ハンドブック概要指標" class="kpi-grid">
+      <div class="kpi-panel">
+        <div class="kpi-label">標準対応マニュアル</div>
+        <div class="kpi-value">12 テーマ</div>
+        <p class="kpi-desc">立ち上げ・広報・資金・行政連携・危機対応まで網羅</p>
+      </div>
+      <div class="kpi-panel">
+        <div class="kpi-label">収録窓口相談実例</div>
+        <div class="kpi-value">54 件 ＋ 5領域</div>
+        <p class="kpi-desc">H26〜R6の窓口記録とTVAC新型コロナ関連相談</p>
+      </div>
+      <div class="kpi-panel">
+        <div class="kpi-label">案内可能リソース</div>
+        <div class="kpi-value">20 機関・制度</div>
+        <p class="kpi-desc">庁内担当課・公民館要件・助成DB・保険・専門相談</p>
+      </div>
+      <div class="kpi-panel">
+        <div class="kpi-label">相談員のピン留め</div>
+        <div class="kpi-value" id="kpi-pinned-count">0 件</div>
+        <p class="kpi-desc">よく使うQ&amp;Aを右パネルに保存・出力可能</p>
+      </div>
+    </section>
+
+    <!-- Global Search & Filter Bar -->
+    <section aria-label="横断検索とカテゴリ絞り込み" class="search-section">
+      <div class="search-row">
+        <div class="field-group">
+          <label for="global-search" class="field-label">キーワードでQ&amp;A・案内先・実例を一括検索</label>
+          <p class="field-hint">例：チラシ、総会、補助金、公民館、自治会、会費、子ども食堂、役員報酬、解散</p>
+          <input
+            type="search"
+            id="global-search"
+            class="text-input"
+            placeholder="キーワードを入力…"
+            oninput="handleSearchInput(this.value)"
+          >
+        </div>
+        <div>
+          <button
+            type="button"
+            id="btn-toggle-pinned-only"
+            class="button button--secondary"
+            aria-pressed="false"
+            onclick="togglePinnedOnly()"
+          >
+            <i data-lucide="bookmark" width="16" height="16" aria-hidden="true"></i>
+            <span>ピン留めのみ表示</span>
+          </button>
+        </div>
+        <div>
+          <button
+            type="button"
+            class="button button--secondary"
+            onclick="clearAllFilters()"
+          >
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            <span>条件クリア</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="相談分野フィルタ" id="category-filter-bar">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Left Main Column -->
+      <main class="main-column">
+        <!-- Section 01: Representative Q&A -->
+        <section id="sec-qa" aria-labelledby="heading-qa">
+          <div class="section-head">
+            <div>
+              <h2 id="heading-qa">01 代表的な相談・質問 標準対応ガイド</h2>
+              <p class="field-hint" id="qa-result-count">全12テーマを表示中</p>
+            </div>
+            <div class="section-actions">
+              <button type="button" class="button button--secondary button--compact" onclick="expandAllQa(true)">すべて詳細表示</button>
+              <button type="button" class="button button--secondary button--compact" onclick="expandAllQa(false)">すべて折りたたむ</button>
+            </div>
+          </div>
+
+          <div id="qa-list-container" class="qa-list">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Section 02: Directory & Institutional Reference -->
+        <section id="sec-directory" aria-labelledby="heading-directory">
+          <div class="section-head">
+            <div>
+              <h2 id="heading-directory">02 案内先窓口・制度・参考ツール早見表</h2>
+              <p class="field-hint">相談内容に応じて、適切な担当課・登録制度・データベースを正確に案内するための早見表です。</p>
+            </div>
+            <div class="section-actions">
+              <div class="field-group" style="min-width: 200px;">
+                <label for="dir-purpose-filter" class="field-label" style="font-size: 0.875rem;">用途で絞り込む</label>
+                <select id="dir-purpose-filter" class="select-input" onchange="handleDirectoryFilter(this.value)">
+                  <option value="all">すべての案内先（20件）</option>
+                  <option value="広報・PR">広報・チラシ配架・メディア</option>
+                  <option value="資金・助成">資金調達・助成金DB・融資</option>
+                  <option value="場所・許可">活動場所・公有地・保健所許可</option>
+                  <option value="行政・地域連携">庁内担当課・自治会・福祉連携</option>
+                  <option value="保険・法務会計">保険・法人手続・法務/会計専門相談</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">区分</th>
+                  <th scope="col">案内先・制度・ツール名</th>
+                  <th scope="col">相談員が伝えるべきポイント・利用要件</th>
+                </tr>
+              </thead>
+              <tbody id="directory-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 03: Analytics -->
+        <section id="sec-analytics" aria-labelledby="heading-analytics" class="chart-panel">
+          <div class="section-head" style="border-top: none; padding-top: 0; margin-bottom: var(--space-xs);">
+            <div>
+              <h2 id="heading-analytics">03 窓口相談の分野別件数（H26〜R6・実例54件の傾向）</h2>
+              <p class="field-hint">棒グラフの項目をクリックすると、下の「相談ケースアーカイブ」をその分野で絞り込めます（1案件に複数論点を含むため延べ件数で集計）。</p>
+            </div>
+            <button type="button" class="button button--secondary button--compact" onclick="filterArchiveByChart('all')">傾向フィルタ解除</button>
+          </div>
+          <div class="chart-container">
+            <canvas id="consultTrendChart" aria-label="窓口相談の分野別傾向グラフ"></canvas>
+          </div>
+        </section>
+
+        <!-- Section 04: Consultation Case Archive -->
+        <section id="sec-archive" aria-labelledby="heading-archive">
+          <div class="section-head">
+            <div>
+              <h2 id="heading-archive">04 窓口相談ケースアーカイブ（全59件）</h2>
+              <p class="field-hint" id="archive-result-count">全59件を表示中（行タイトルをクリックすると詳細を展開できます）</p>
+            </div>
+            <div class="section-actions">
+              <div class="field-group" style="min-width: 190px;">
+                <label for="archive-era-filter" class="field-label" style="font-size: 0.875rem;">時期・出典で絞り込む</label>
+                <select id="archive-era-filter" class="select-input" onchange="handleEraFilter(this.value)">
+                  <option value="all">すべて（59件）</option>
+                  <option value="H26〜H27">H26〜H27 窓口記録（25件）</option>
+                  <option value="H28〜R2">H28〜R2 窓口記録（28件）</option>
+                  <option value="R3〜R6">R3〜R6 窓口記録（1件）</option>
+                  <option value="TVAC">TVAC コロナ相談Q&amp;A（5件）</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">時期・出典</th>
+                  <th scope="col">分野</th>
+                  <th scope="col">相談テーマ・活動概要（クリックで記録詳細）</th>
+                </tr>
+              </thead>
+              <tbody id="archive-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+          <div id="archive-empty" class="empty-state" hidden>
+            <strong>該当する相談記録が見つかりませんでした。</strong>
+            <p style="margin: 0;">検索キーワードや分野・時期の条件を変更するか、条件をクリアして全件表示に戻してください。</p>
+            <div>
+              <button type="button" class="button button--secondary button--compact" onclick="clearAllFilters()">条件をクリアする</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Sidebar: Counselor Triage & Workspace -->
+      <aside id="sec-counselor-tools" class="side-column" aria-label="相談員サポートパネル">
+        <!-- Triage Navigator -->
+        <section class="side-panel" aria-labelledby="heading-triage">
+          <div>
+            <span class="status-tag">対話サポート</span>
+            <h2 id="heading-triage" style="margin-top: var(--space-xs);">相談状況別・初動聞き取りナビ</h2>
+            <p class="field-hint">相談者の現在のフェーズを選ぶと、最初に確認すべき質問と案内先が表示されます。</p>
+          </div>
+
+          <div class="stage-grid" role="group" aria-label="相談者のフェーズ選択">
+            <button type="button" class="stage-btn is-active" data-stage="startup" onclick="selectTriageStage('startup')">1. 個人・立ち上げ前</button>
+            <button type="button" class="stage-btn" data-stage="running" onclick="selectTriageStage('running')">2. 運営中・課題あり</button>
+            <button type="button" class="stage-btn" data-stage="expand" onclick="selectTriageStage('expand')">3. 事業拡大・地域連携</button>
+            <button type="button" class="stage-btn" data-stage="crisis" onclick="selectTriageStage('crisis')">4. 休止・危機・総会</button>
+          </div>
+
+          <div id="triage-output" class="triage-output">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Pinned Q&As & Counselor Notepad -->
+        <section class="side-panel" aria-labelledby="heading-notepad">
+          <div>
+            <span class="status-tag">状態保存・出力</span>
+            <h2 id="heading-notepad" style="margin-top: var(--space-xs);">よく使うQ&amp;A＆相談メモ</h2>
+            <p class="field-hint">ピン留めしたQ&amp;A、チェック済み聞き取り項目、対応メモは自動で保存されます。</p>
+          </div>
+
+          <div>
+            <h3>ピン留めしたQ&amp;A</h3>
+            <div id="pinned-empty-msg" class="field-hint">
+              まだピン留めはありません。各Q&amp;Aの「ピン留め」を押すとここに固定されます。
+            </div>
+            <ul id="pinned-list" class="pinned-list"></ul>
+          </div>
+
+          <div class="field-group">
+            <label for="counselor-memo" class="field-label">窓口対応メモ（引き継ぎ・下書き用）</label>
+            <p class="field-hint">相談団体名、確認事項、次回案内予定などを記録できます。</p>
+            <textarea
+              id="counselor-memo"
+              class="textarea-input"
+              placeholder="例：〇〇団体／次回「市民公益活動公募型支援事業」申請前に会則と決算書を確認予定…"
+              oninput="handleMemoInput(this.value)"
+            ></textarea>
+          </div>
+
+          <div style="display: grid; gap: var(--space-sm);">
+            <button type="button" class="button" onclick="exportCounselorNotes()">
+              <i data-lucide="download" width="16" height="16" aria-hidden="true"></i>
+              <span>ピン留め・メモをテキスト出力</span>
+            </button>
+            <button type="button" id="btn-reset-state" class="button button--secondary" onclick="handleResetState(this)">
+              <i data-lucide="trash-2" width="16" height="16" aria-hidden="true"></i>
+              <span>チェック・メモ・ピンを初期化</span>
+            </button>
+            <p id="notepad-feedback" class="inline-feedback" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- Key Reference Principles -->
+        <section class="side-panel" aria-labelledby="heading-principles">
+          <div>
+            <span class="status-tag status-tag--neutral">相談対応の基本姿勢</span>
+            <h2 id="heading-principles" style="margin-top: var(--space-xs);">窓口記録から見える5つの原則</h2>
+          </div>
+          <ol class="answer-list" style="padding-left: var(--space-lg); font-size: 0.9375rem;">
+            <li><strong>一人で抱えさせない：</strong>実働1〜2人の相談では、まず「3〜5人の共感者・仲間探し」と団体内共有を最優先に促す。</li>
+            <li><strong>入口は「ゆるやか」に：</strong>最初からNPO法人格や厳格な義務・役員就任を求めず、任意団体・準会員・体験会から始める。</li>
+            <li><strong>行政・補助金は要件を正確に：</strong>無条件の支援はなく、目的・審査・対象外経費（交通費など）を事前に明示する。</li>
+            <li><strong>他団体とつなぐ：</strong>「市民活動ガイドブック」「市民力発見サイト」「学びあい交流会」「市民活動フェア」を積極的に橋渡しする。</li>
+            <li><strong>専門領域は専門家へ：</strong>法務（解散・定款紛争）は弁護士、会計処理・税務延長は公認会計士・税理士、食品許可は保健所へ繋ぐ。</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <div><strong>出典資料：</strong>船橋市市民活動サポートセンター「相談窓口対応記録（H26〜H27）」「相談窓口相談記録（H28〜R2）」「相談窓口相談記録（R3〜R6）」／東京ボランティア・市民活動センター（TVAC）「新型コロナウイルス NPOから寄せられる相談とQ&amp;A（相談の窓口から）」／「市民活動Ｑ＆Ａ」</div>
+      <div>※本サイトは窓口相談員の執務・案内支援用リファレンスです。各制度の最新要件・提出期限は担当部署および最新の公募要領をご確認ください。</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DATA: 12 REPRESENTATIVE Q&A MODULES (Grounded in provided sources)
+    // =========================================================================
+    const QA_DATA = [
+      {
+        id: `qa-01`,
+        num: `01`,
+        category: `設立・法人格`,
+        sourceTag: `窓口記録 H26〜R2`,
+        question: `「市民活動団体を立ち上げたいが、何から始めればよいか？最初からNPO法人にすべき？」`,
+        summary: `立ち上げ時は「ゆるやかな任意団体」から始め、3〜5人の仲間集めとサポセン登録を優先するのが実務的です。`,
+        checklist: [
+          `一緒に動ける仲間・賛同者が何人いるか（1〜2人の場合、単独運営の負担リスクを確認）`,
+          `補助金申請や自治体受託など「会則・法人格」が今すぐ必要な事業か`,
+          `収益事業を行わない場合でも発生する事務・税務負担（法人税均等割等）を理解しているか`
+        ],
+        answers: [
+          `<strong>任意団体からのスタートを推奨：</strong>補助金への申込等の予定がなければ、立ち上げ時に厳格な規約は必須ではなく、むしろゆるやかな形で始めて実態に合わせて整える方が継続しやすい。`,
+          `<strong>法人格取得の注意点：</strong>NPO法人化すると毎年の事業報告書提出など事務手続きが多く、収益事業を行っていなくても法人税の均等割が課税される（申請により減免可能）。一般社団法人とNPO法人の比較表（「NPO法人の手引き」等）でメリット・デメリットを比較してもらう。`,
+          `<strong>公益的活動ならサポセン登録が可能：</strong>任意団体であっても公益的な活動目的があればサポートセンターの登録団体になれ、打ち合わせスペース・コピー機・チラシ配架・市民力発見サイトでの情報発信が利用できる。`,
+          `<strong>まずは3〜5人の仲間探し：</strong>個人活動には限界があるため、同分野のイベント（「星を見る会」「環境フェア」「夏のボランティア体験」等）や市民力発見サイトの個人登録を通じて共感者を募る。`
+        ],
+        resources: `市民活動サポートセンター利用登録／市民力発見サイト（個人・団体登録）／「ＮＰＯ法人の手引き」法人格比較表／市民活動Ｑ＆Ａ集`,
+        caution: `仲間が2人以下のまま物件契約や大規模イベント予約を先行させると、家賃や準備負担が個人に集中して頓挫しやすい。`,
+        relatedCaseIds: [`c-15`, `c-16`, `c-31`, `c-33`, `c-35`, `c-38`]
+      },
+      {
+        id: `qa-02`,
+        num: `02`,
+        category: `広報・周知`,
+        sourceTag: `窓口記録 H26〜R2`,
+        question: `「チラシを作って配っているが反応がない・参加者が増えない。広報をどう見直せばよいか？」`,
+        summary: `チラシの記載内容（無料・体験・具体像）を改善し、サポセン・公民館・掲示板・発見サイト・ミニコミ紙へ多層的に展開します。`,
+        checklist: [
+          `現在のチラシに「具体的な活動内容」「参加費（無料等）」「申込・連絡先」「キャッチフレーズ」があるか`,
+          `サポートセンターのチラシラック配架・掲示板・市民力発見サイトに登録・掲載しているか`,
+          `既存の協力スポットや地域施設（薬局・地区社協・公民館）に配架交渉ができているか`
+        ],
+        answers: [
+          `<strong>チラシ内容・デザインの具体化：</strong>「5cm×5cmの文字のみ」「何をするか分からない」チラシでは手が伸びない。サポセン配架の他団体チラシを参考に、「無料体験会」「会員の声」「仮申込書」「SOS発見等のキャッチフレーズ」「動画やHPの案内」を盛り込む。`,
+          `<strong>公的・地域広報チャネルの総点検：</strong>①市民活動サポートセンター（掲示板・ラック）、②公民館（利用者の多い館・活動エリア近隣の館）、③「みんなの掲示板」（都市計画課所管・利用基準あり）、④「広報ふなばし」けいじ版（掲載まで4か月待ち等の場合あり）、⑤地域新聞・ミニコミ誌（まいふな・船橋よみうり等）、⑥市民力発見サイト（一目で分かる写真添付）・SNS・動画。`,
+          `<strong>未開拓スポットへの横展開：</strong>たとえば給水スポットが12か所あるのに1か所しかチラシを置いていない例のように、関係協力先すべてに設置可否を確認する。近隣市のサポセンも利用規定を確認のうえ検討。`
+        ],
+        resources: `サポートセンター掲示板・ラック／ふなばし市民力発見サイト／みんなの掲示板／広報ふなばし「けいじ版」／ミニコミ紙（まいふな・船橋よみうり・地域新聞）`,
+        caution: `公民館・みんなの掲示板・各行政課・他市サポセンにはそれぞれ利用基準や後援要件があるため、事前の基準確認と個別折衝が必要。`,
+        relatedCaseIds: [`c-03`, `c-09`, `c-10`, `c-22`, `c-27`, `c-39`, `c-41`, `c-51`]
+      },
+      {
+        id: `qa-03`,
+        num: `03`,
+        category: `会員・人材`,
+        sourceTag: `窓口記録 H26〜R6`,
+        question: `「会員が高齢化して新入会員や実働メンバー・役員（会計など）の後継者が見つからない」`,
+        summary: `いきなり正会員や役職を求めず、「準会員」「無料体験会」「夏のボランティア体験」など低い入口を用意します。`,
+        checklist: [
+          `「会計担当」「事務局要員」など重い役割を最初から前面に出して募集していないか`,
+          `年会費の見せ方や金額が参加のハードルになっていないか（例：年6,000円→月500円表現）`,
+          `外部団体との交流（市民活動フェア・学びあい交流会・他団体との合同開催）を持っているか`
+        ],
+        answers: [
+          `<strong>「体験・準会員」という低い入口を作る：</strong>最初から事務局要員や正会員を求めるとハードルが高い。まずはイベント・体験会や「準会員」「初級コース」で楽しめる活動を体験してもらい、徐々に仲間になってもらう。`,
+          `<strong>後任・役職募集の言い方を変える：</strong>「会計担当者の募集」と直球で出すと身構えられるため、まず「会員募集」として裾野を広げつつ、定年退職者などスキル保有者への声掛けや、特定個人（会長等）への業務集中を分散する。`,
+          `<strong>表現とターゲットの工夫：</strong>年会費6,000円を「月500円」「資料代込」と表現工夫する。また既存サークルや老人クラブ、市民大学の卒業生・各学科、近隣高校・大学（実習生受入）、外国人や異分野（子ども・福祉）との接点を作る。`,
+          `<strong>組織文化の見直し：</strong>ボランティアを「義務・命令」で縛りすぎると人が離れる。「お願い」をベースに、教養の押し付けから「学びの姿勢」へ転換する。`
+        ],
+        resources: `夏のボランティア体験事業／市民活動フェア／学びあい交流会／ボランティアサロンふなばし／市民大学各学科／近隣高校・大学`,
+        caution: `同じ人が複数の会を掛け持ちして固定化している地域では、既存枠の外（異質な団体・若年層・未参加層）へのアプローチが不可欠。`,
+        relatedCaseIds: [`c-11`, `c-26`, `c-29`, `c-34`, `c-36`, `c-44`, `c-49`, `c-50`, `c-54`]
+      },
+      {
+        id: `qa-04`,
+        num: `04`,
+        category: `資金・会計`,
+        sourceTag: `窓口記録 H26〜R2`,
+        question: `「活動資金がない・持ち出し運営から脱却したい。使える行政の補助金や資金調達法は？」`,
+        summary: `行政からの無条件の資金援助はありません。会費・賛助会員・寄付・助成金DBを組み合わせて安定財源を設計します。`,
+        checklist: [
+          `個人ではなく「会則・規約・事業計画・決算書」を備えた団体として応募要件を満たせるか`,
+          `対象経費の制約（例：公募型支援事業では交通費が対象外となる場合等）を確認しているか`,
+          `開催日・実施時期から逆算した資金計画と団体内の合意形成ができているか`
+        ],
+        answers: [
+          `<strong>行政補助の基本原則を伝える：</strong>行政からの無条件の資金援助はなく、国・県・市・民間財団の助成金には「対象事業・応募資格・欠格要件・審査」があり、申込＝交付確定ではない。個人向け補助金もないため任意団体化が必要。`,
+          `<strong>持ち出し運営からの脱却（複線化）：</strong>わずかでも「会費」を設定し、さらに「賛助会員」「里親制度などの継続寄付」「クラウドファンディング」「企業協賛」「コミュニティビジネス」「イオンの黄色いレシートキャンペーン」等を組み合わせる。`,
+          `<strong>助成金の探し方とアピール：</strong>日本財団「CANPAN」助成制度データベースやサポセン内の助成金コーナーを案内。採択に向けては、団体の独自性・社会的意義（例：交流事業後の現地機関就労等）とゴミ量等のデータ実績を整理する。`
+        ],
+        resources: `船橋市市民公益活動公募型支援事業／日本財団「CANPAN」助成制度データベース／NPO向け融資ガイドブック／サポートセンター補助金コーナー／イオン黄色いレシート`,
+        caution: `大規模イベントで「会場予約を先に取ってから交通費等の資金を探す」と破綻しやすい。1年前からの検討と逆算スケジュールが必須。`,
+        relatedCaseIds: [`c-05`, `c-09`, `c-17`, `c-19`, `c-28`, `c-30`, `c-47`, `c-53`]
+      },
+      {
+        id: `qa-05`,
+        num: `05`,
+        category: `地域連携・行政`,
+        sourceTag: `窓口記録 H26〜R6`,
+        question: `「自治会・町会や学校・行政担当課と連携・交渉したいが、どこにどうアプローチすればよいか？」`,
+        summary: `自治会は自治振興課を窓口にエリアを絞って相談し、行政折衝は個人ではなく団体・自治会連携で実績を持って臨みます。`,
+        checklist: [
+          `連携したい相手は「自治会・町会」「学校」「行政の特定担当課」「指定管理者」のどれか`,
+          `最初から市全域を狙わず、活動拠点の町会など具体的なエリアに絞れているか`,
+          `行政担当課へ「個人1人」で直接交渉して門前払いにならない段取りになっているか`
+        ],
+        answers: [
+          `<strong>自治会・町会へのアプローチ：</strong>船橋市には約850の自治会・町会がある。「自治振興課」が窓口で、申請者名・利用目的等を申告すれば町会や町会長の情報を得られる。また「自治会連絡協議会」や地区社協を通じ、回覧板・地域掲示板への協力を相談する。`,
+          `<strong>行政・指定管理者への的確なつなぎ先：</strong>高齢者施設は「高齢者福祉課」、介護予防・認知症カフェは「包括支援課（オレンジネット含む）」、生活困窮・ホームレス支援は「地域福祉課（3か月毎84地点巡回等）」、食品営業は「保健所衛生指導課」、公園植樹は「公園緑地課」、三番瀬海浜公園は「指定管理事業者」へ（なお街路樹マスは植樹不可）。`,
+          `<strong>単独交渉を避け協働で動く：</strong>実績がない段階で個人で担当課へ行っても進みにくい。管理組合・自治会・既存団体（ガイドブック掲載団体や千葉NPOクラブ等）と連携し、ある程度の実績を作ってから団体として協議する。`
+        ],
+        resources: `自治振興課／自治会連絡協議会／高齢者福祉課／包括支援課（オレンジネット）／地域福祉課／公園緑地課／三番瀬海浜公園指定管理事業者／市民活動・ボランティアガイドブック`,
+        caution: `個人情報保護の観点から、行政が該当世帯リストを団体へ直接提供することはできない（ただし担当課職員が該当世帯へ事業案内を届ける余地はある場合がある）。`,
+        relatedCaseIds: [`c-01`, `c-03`, `c-13`, `c-43`, `c-48`, `c-52`, `c-54`]
+      },
+      {
+        id: `qa-06`,
+        num: `06`,
+        category: `会員・人材`,
+        sourceTag: `窓口記録 H26〜H27`,
+        question: `「福祉施設や地域カフェ等の立ち上げにあたり、職員・有償ボランティア・専門人材をどう確保するか？」`,
+        summary: `ハローワーク等に加え、求職者が事前に調べるネット・チラシ情報の整備、専門職協会・定年退職者の掘り起こしを行います。`,
+        checklist: [
+          `求職者や応募者が事前に団体の活動理念・場所を調べられる「チラシ・HP・情報ネット」があるか`,
+          `無資格・未経験者や定年退職者、有償ボランティアなど採用・参加形態を柔軟に設計しているか`,
+          `人材確保前に家賃等の固定費が発生して資金繰りを圧迫していないか`
+        ],
+        answers: [
+          `<strong>求職者目線の情報発信：</strong>ハローワークや福祉人材センターに求人を出すだけでなく、求職者は応募前にネット等で団体の雰囲気を調べるため、チラシ・HP・市民活動情報ネットの有無が応募を左右する。`,
+          `<strong>コストを抑えた多角的な募集：</strong>高額な新聞折込広告の前に、サポセン掲示、近隣市（市川市等）での募集、関連病院・福祉施設での募集、相談者が持つ資格団体（例：精神保健福祉士協会）での声掛け、経理等スキルを持つ定年退職者の起用を検討する。`,
+          `<strong>有償ボランティアという選択肢：</strong>地域には潜在的に志を持つ人がいる。完全無償だけでなく「有償ボランティア」という仕組みや、法人施設（例：週1回の施設無料開放）を通じた地域交流から仲間を広げる。`
+        ],
+        resources: `ハローワーク／福祉人材センター／市民活動情報ネット／精神保健福祉士協会等の職能団体／サポートセンター掲示`,
+        caution: `事業登録に必要な人数（例：地域活動支援センター2型の非常勤3人）が揃う前に物件契約を結ぶと、開所遅延中に毎月家賃だけが発生し、内定者の辞退リスクも高まる。`,
+        relatedCaseIds: [`c-02`, `c-04`, `c-06`, `c-07`]
+      },
+      {
+        id: `qa-07`,
+        num: `07`,
+        category: `場所・安全・食`,
+        sourceTag: `窓口記録 H26〜R2`,
+        question: `「活動場所やイベント会場の費用を抑えたい／空き家・空き店舗・自宅を活用したい」`,
+        summary: `公民館（社会教育関係団体登録で半額）や男女共同参画センターを案内し、空き家・自宅活用は維持費・契約面の現実を整理します。`,
+        checklist: [
+          `会場の必要規模（例：20〜40人講座、70〜80人劇団練習、視聴覚設備の有無）と利用頻度`,
+          `「社会教育関係団体」の登録要件を満たし、公民館使用料の半額制度を使えるか`,
+          `空き家・自宅開放の場合、改修費（例：トイレ改修300万円）や近隣関係・契約条件を精査済みか`
+        ],
+        answers: [
+          `<strong>公民館・公的施設の有効活用：</strong>勤労市民センター等より公民館の方が使用料が安く、社会教育関係団体に登録すれば使用料が半額になる（登録条件あり）。公民館はネット予約や視聴覚室利用も可能。テーマが合致する場合は男女共同参画センターの研修室も案内する。`,
+          `<strong>空き家・空き店舗活用の現実的助言：</strong>「船橋市が管理する空き家等」は存在しないため、商店街の空き店舗・公団住宅・町会館・自治会館など賃借料を極力安く抑える交渉が必要。補助金頼みだけでなく提供するサービスと利用者負担のバランスを設計する。`,
+          `<strong>自宅開放による施設転用：</strong>NPO法人運営のグループホームは市内に少ないため、NPOに限らず営利法人や通所施設も含めて幅広く比較検討し、ケアマネの情報網も活用しつつ、備品利用等の希望の妥協点と詳細な契約書作成を助言する。`
+        ],
+        resources: `市内各公民館（社会教育関係団体登録）／男女共同参画センター／地区町会館・自治会館／高齢者福祉課（市内グループホーム一覧）`,
+        caution: `屋外での観察会（星・湿地等）はトイレ・駐車場の確保と夜間安全の検証が必須。認知症カフェ等の名称は地域の誤解・嫌悪感を招かない配慮も検討する。`,
+        relatedCaseIds: [`c-08`, `c-12`, `c-17`, `c-25`, `c-39`, `c-42`, `c-52`]
+      },
+      {
+        id: `qa-08`,
+        num: `08`,
+        category: `場所・安全・食`,
+        sourceTag: `窓口記録 H26〜R2`,
+        question: `「子ども食堂・カフェなど食を扱う活動や、屋外イベントでの資格・衛生・保険はどうすべき？」`,
+        summary: `食を扱う場合は保健所衛生指導課で営業許可・食品衛生責任者を確認し、活動中の事故には各種ボランティア・レク保険を備えます。`,
+        checklist: [
+          `食品の調理・提供を行うか（保健所への営業許可・食品衛生責任者の有無）`,
+          `子ども食堂等の場合、地域の実際のニーズ（貧困世帯だけでなく独居高齢者等）やプライドへの配慮ができているか`,
+          `活動中の参加者・スタッフの怪我や事故に備える保険に加入予定か`
+        ],
+        answers: [
+          `<strong>食品衛生・資格の必須確認：</strong>食べ物を扱う営業・提供には営業許可申請と食品衛生責任者が必要となるため、必ず「保健所衛生指導課」へ事前相談する。栄養士は食品衛生責任者になれ、安全な栄養メニューの立案も担えるためメンバーに迎えると心強い。`,
+          `<strong>子ども食堂等の運営と周知の工夫：</strong>被保護世帯・困窮世帯は個人情報やプライドから直接集まりにくい。工作イベント（凧作り・ベーゴマ等）を入口に口コミで広げたり、行政担当課職員を通じた案内可能性を確認しつつ、近隣スーパーや先行団体（練馬・要町等）からノウハウを学ぶ。`,
+          `<strong>保険の案内：</strong>団体・ボランティアの万が一の事故対策として「市民活動総合保障制度」や民間のボランティア保険を案内。観察会や単発イベントでは参加者実費負担による「レクリエーション保険」の活用が一般的。`
+        ],
+        resources: `保健所衛生指導課／市民活動総合保障制度／民間ボランティア保険／レクリエーション保険／先行子ども食堂・フードバンク事例`,
+        caution: `子ども食堂や居場所づくりでは、地域の所得層や既存のお休み所・放課後ルーム・船っ子教室・児童ホームの稼働状況を踏まえたニーズ検証と保護者理解が欠かせない。`,
+        relatedCaseIds: [`c-18`, `c-23`, `c-31`, `c-52`]
+      },
+      {
+        id: `qa-09`,
+        num: `09`,
+        category: `資金・会計`,
+        sourceTag: `窓口記録 H26〜R2`,
+        question: `「NPO法人の役員報酬・定款・社員資格、および任意団体の受託事業・寄付券の会計処理は？」`,
+        summary: `役員でも一般従事者と同じ労働分の給与は支給可能。任意団体の受託会計は通帳を分けずとも事業別に出入りを明確化します。`,
+        checklist: [
+          `相談者がNPO法人（法人格あり）か、任意団体（明確な法定基準なし）か`,
+          `役員への支払いが「役員報酬（役員としての対価）」か「職員としての給与（労働の対価）」か`,
+          `定款変更（県の認証と総会議決が必要）が本当に必要な変更か`
+        ],
+        answers: [
+          `<strong>NPO法人の役員報酬と給与：</strong>監事・理事であっても、一般従事者と同じように労働を行い、同じ条件で支払う部分は「給与」となるため支給可能（千葉県発行「市民活動Q＆A集」該当ページ等で確認）。`,
+          `<strong>定款・社員資格・その他の事業：</strong>①定款の文言（「総理」等）変更には総会議決と県の認証時間が必要。②社員資格得喪に関する「不当な条件」禁止は不当な差別を禁じるもので、入会前の研修期間設定自体は問題ない。③主たる事業を補填するための付随販売（例：森林整備の薪販売）は「その他の事業」として会計区分不要。`,
+          `<strong>任意団体の受託事業・寄付券の会計：</strong>任意団体に法定基準はないが、A事業・B事業・管理部門と分けて記録すると収支が明確になる。通帳は必ずしも別にする必要はなく、どの事業の出し入れかがはっきり分かる帳簿管理を推奨（「NPO法人会計基準ハンドブック」等案内）。1万円寄付で500円券20枚を配る等の仕組みも会計透明性が必須。`
+        ],
+        resources: `千葉県発行「市民活動Ｑ＆Ａ集」／ＮＰＯ法人会計基準ハンドブック／Webサイト「みんなで使おうＮＰＯ法人会計基準」／県税事務所・市民税課（設立届出）`,
+        caution: `NPO法人設立直後は、県税事務所や市民税課への法人設立届出の出し忘れに注意。事業規模に応じて会計ソフトや社労士の利用も提案する。`,
+        relatedCaseIds: [`c-02`, `c-14`, `c-19`, `c-32`]
+      },
+      {
+        id: `qa-10`,
+        num: `10`,
+        category: `会員・人材`,
+        sourceTag: `窓口記録 H26〜R2`,
+        question: `「個人としてボランティアを始めたい／退職後の経験・特技を地域で活かしたいが何を選べばよい？」`,
+        summary: `準備を完璧にせず施設見学や1〜2団体の体験から始め、ガイドブックの他分野や有償ボランティア・地域ニーズにも目を向けます。`,
+        checklist: [
+          `週の活動可能頻度・曜日（平日休み等）と、無理なく続けられる団体数（まず1〜2団体）`,
+          `「リーダーとして引っ張りたい」か「既存団体の一員・専門スキル提供として関わりたい」か`,
+          `活動対象（子ども・高齢者・障がい・日本語学習者等）のニーズと合致しているか`
+        ],
+        answers: [
+          `<strong>「歩きながら・走りながら」一歩を踏み出す：</strong>何年も相談だけで実行に至らないケースもある。まずは施設見学や「夏のボランティア体験」「市民活動フェア」に参加し、気になる1〜2団体を実際に体験してみることを勧める。`,
+          `<strong>検索ツールの活用と分野の広げ方：</strong>「ボランティアセンターのお知らせ（地区別施設一覧）」「市民活動・ボランティアガイドブック」「ふなばし市民力発見サイト（約500団体登録）」を紹介。主な活動分野だけでなく「まちづくり」「保健・医療・福祉」以外の分野も広く見てもらう。`,
+          `<strong>年齢・役割の固定観念を外す：</strong>「40〜50代が多い団体」など同世代に限定すると選択肢が狭まる。リーダー向きでないと感じる場合は既存団体への参加や有償ボランティア・消費生活モニター・放課後子ども教室等から始める。朗読等では視覚障がい者だけでなく日本語学生など対象ニーズを広く捉える。`
+        ],
+        resources: `船橋市ボランティアセンター（「ボランティアセンターのお知らせ」）／地区社協／市民活動・ボランティアガイドブック／ふなばし市民力発見サイト／消費生活モニター／日本点字図書館`,
+        caution: `過去の講師・管理職経験から「教養や主義主張を押し付ける」姿勢になると既存団体内で摩擦が起きやすいため、まず団体のルールと学びの姿勢を尊重するよう助言する。`,
+        relatedCaseIds: [`c-18`, `c-24`, `c-29`, `c-45`]
+      },
+      {
+        id: `qa-11`,
+        num: `11`,
+        category: `総会・危機・SHG`,
+        sourceTag: `TVAC 相談とQ&A`,
+        question: `「感染症拡大等で実際に集まれない。NPO法人の総会・理事会開催や事業報告書の提出はどうする？」`,
+        summary: `密集を避けた総会開催方法（書面表決・オンライン・みなし総会等）があり、事業報告書提出の遅延見込みも早期相談が重要です。`,
+        checklist: [
+          `定款における総会・理事会の招集手続き、表決方法（書面・電磁的方法）の規定を確認したか`,
+          `総会や理事会の成立要件・みなし決議の要件を把握しているか`,
+          `事業報告書等の法定提出期限と、遅れる場合の所轄庁への連絡状況`
+        ],
+        answers: [
+          `<strong>集まらずに総会・理事会を開催する方法：</strong>TVACへの相談でも3月以降最多となるテーマ。密集回避・感染防止のため、書面表決やオンライン会議の併用、社員全員の同意によるみなし総会など、実際に一堂に会さずに開催・決議できる方法が案内されている（TVAC「総会の開催方法 ～コロナ禍でのNPO相談事例2～」、日向寺司弁護士回答等参照）。`,
+          `<strong>事業報告書等の提出遅延への対応：</strong>4月以降に集中する相談。やむを得ない事情により事業報告書等の提出が遅れそうな場合は、放置せず所轄庁の窓口へ早めに状況確認・相談を行うことが基本。`,
+          `<strong>既存団体の休眠・出席困難時（通常時）：</strong>会員減少等で総会が開けない場合も、会長一人で悩まず、議案の素案を事前に開催案内へ添えて送付することで委任状を集めやすくし、集まれるメンバーで今後の方針を決める。`
+        ],
+        resources: `TVAC「NPO法人の総会『集まらなくても、開催できる？』」／TVAC「事業報告書等の書類はいつまでにだすの？」／TVAC法務専門相談（日向寺司弁護士）／所轄庁窓口`,
+        caution: `定款の規定と異なる手続きを自己判断で進めると決議の有効性が問われる恐れがあるため、迷う場合は所轄庁や法務専門相談へ繋ぐ。`,
+        relatedCaseIds: [`c-16`, `c-56`, `c-58`]
+      },
+      {
+        id: `qa-12`,
+        num: `12`,
+        category: `総会・危機・SHG`,
+        sourceTag: `TVAC 相談とQ&A`,
+        question: `「活動休止中の会費集め・給付金等の会計処理・解散手続き・オンライン移行（当事者活動）はどう考える？」`,
+        summary: `活動休止時も会員との対話や支援策探索を続け、解散時の未払金や給付金会計・税務延長は弁護士・税理士等の専門相談へ繋ぎます。`,
+        checklist: [
+          `活動休止に伴い会員へ状況説明やコミュニケーションが取れているか（会費の目的・集め方の見直し）`,
+          `持続化給付金や感染拡大防止協力金など支援策の対象要件・会計処理を確認したか`,
+          `未払金・リース契約が残る法人の解散、または当事者ミーティングのオンライン化支援が必要か`
+        ],
+        answers: [
+          `<strong>活動休止の決断と会費の考え方：</strong>活動を「休止する」決断も重要。「今だからできること」を模索しつつ、会員・会費の減少を防ぐため、会員制度・会費の目的・集め方・金額・会員とのコミュニケーションを改めて見直す。`,
+          `<strong>給付金・補助金・協力金と専門相談：</strong>NPO法人も条件を満たせば支援策の対象となり得るため「支援策を探すポイント」を確認する。受給した「持続化給付金」「東京都感染拡大防止協力金」等の会計処理や税務申告の延長は公認会計士・税理士（TVAC内藤純氏相談事例等）へ。未払金・リースのあるNPO法人の解散は弁護士（TVAC日向寺司氏相談事例等）へ繋ぐ。`,
+          `<strong>セルフヘルプグループ（SHG）・当事者活動のオンライン化：</strong>対面の当事者ミーティングが難しい状況下でも、オンライン会議ツールの活用や安全配慮を工夫しながら、これからの当事者活動の継続方法を検討する。`
+        ],
+        resources: `TVAC「こんな時、会費をどうやって集めればいいの？」／TVAC「給付金・補助金・協力金…支援策、うちはどれが使えるの？」／TVAC法務・会計税務専門相談／TVAC「セルフヘルプグループ・当事者活動の今」`,
+        caution: `リース契約や未払金が残ったままの解散は法的整理が伴うため、窓口相談員だけで判断せず必ず法務専門相談へ接続する。`,
+        relatedCaseIds: [`c-50`, `c-55`, `c-57`, `c-58`, `c-59`]
+      }
+    ];
+
+    // =========================================================================
+    // 2. DATA: DIRECTORY / INSTITUTIONAL RESOURCES (20 entries)
+    // =========================================================================
+    const DIRECTORY_DATA = [
+      { purpose: `広報・PR`, name: `市民活動サポートセンター（登録・配架・掲示）`, note: `公益的活動を行う任意団体・法人なら登録可。打ち合わせスペース、コピー機、チラシラック配架、掲示板、助成金情報コーナーが利用できる。` },
+      { purpose: `広報・PR`, name: `ふなばし市民力発見サイト（市民活動情報ネット）`, note: `約500団体が登録。団体のイベント・会員募集・協力依頼を発信可能。個人登録して仲間づくりにも使える。活動内容が分かる写真添付が有効。` },
+      { purpose: `広報・PR`, name: `市民活動・ボランティア ガイドブック`, note: `分野別に約500団体の情報が掲載。「町会・自治会など地域に提供可能なサービス」欄もあり、協働相手やノウハウの参考先探しに必携。` },
+      { purpose: `広報・PR`, name: `みんなの掲示板（都市計画課所管）`, note: `地域の掲示板を利用できる制度。サポートセンターや公民館と同様、利用基準・要件があるため事前確認が必要。` },
+      { purpose: `広報・PR`, name: `広報ふなばし「けいじ版」／ミニコミ紙`, note: `広報ふなばしは反響が大きいが、掲載まで4か月待ち等の場合あり。地域新聞・まいふな・船橋よみうり等のミニコミ誌も併用を案内。` },
+      { purpose: `広報・PR`, name: `市民活動フェア／学びあい交流会／夏のボランティア体験`, note: `他団体との交流・PR・会員獲得の重要機会。フェア（2月第1土曜等）のブース出展やステージ発表、夏ボラの体験受入先としての参加を促す。` },
+      { purpose: `資金・助成`, name: `船橋市市民公益活動公募型支援事業`, note: `事業に対する支援金。応募資格・欠格要件・対象経費（交通費は対象外等）の制限があり、審査を経て交付が決定する。定款/会則・決算書の整備が前提。` },
+      { purpose: `資金・助成`, name: `日本財団「CANPAN」助成制度データベース`, note: `自治体や民間財団の多様な助成金・補助金を検索できるまとめサイト。事業の独自性・社会的意義を整理したうえで検索・応募を勧める。` },
+      { purpose: `資金・助成`, name: `ＮＰＯ向け融資ガイドブック／クラウドファンディング`, note: `助成金以外の選択肢として、NPO向け融資情報やクラウドファンディング、賛助会員・里親制度・イオン黄色いレシート助成を案内。` },
+      { purpose: `場所・許可`, name: `市内各公民館（社会教育関係団体登録）`, note: `勤労市民センター等より使用料が安く、要件を満たし「社会教育関係団体」に登録すると使用料が半額になる。ネット予約や視聴覚室も活用可能。` },
+      { purpose: `場所・許可`, name: `男女共同参画センター`, note: `男女平等・女性支援等のテーマに合致する団体の研修室・情報収集拠点として案内。「ふなばし女性会議」などノウハウを持つ団体との接点にもなる。` },
+      { purpose: `場所・許可`, name: `保健所 衛生指導課`, note: `子ども食堂やカフェ等で継続的に食品を扱う場合は、営業許可申請と食品衛生責任者（栄養士等）の要件について必ず事前相談を案内。` },
+      { purpose: `場所・許可`, name: `公園緑地課／三番瀬海浜公園 指定管理事業者`, note: `植樹や屋外イベントの相談先。一般の公園は公園緑地課、三番瀬海浜公園は指定管理事業者へ問合せる。なお「街路樹マス」への植樹は不可。` },
+      { purpose: `行政・地域連携`, name: `自治振興課／自治会連絡協議会`, note: `市内約850の自治会・町会の窓口。申請者名・利用目的等を申告すれば町会長情報を確認でき、地域の回覧板・掲示板協力の起点になる。` },
+      { purpose: `行政・地域連携`, name: `地域福祉課／地区社会福祉協議会／ボランティアセンター`, note: `地域福祉課はホームレス支援（3か月毎84地点巡回）等の担当。地区社協の「福祉まつり」出展や、ボラセンの地区別施設案内も活用。` },
+      { purpose: `行政・地域連携`, name: `高齢者福祉課／包括支援課（オレンジネット）`, note: `高齢者施設は高齢者福祉課（グループホーム一覧等）。介護予防や認知症カフェ立ち上げは包括支援課およびメール配信「オレンジネット」を活用。` },
+      { purpose: `行政・地域連携`, name: `児童・民生委員／放課後ルーム・船っ子教室・児童ホーム`, note: `子どもの居場所づくりでは、地域の子ども事情に精通する児童・民生委員との協力や、既存行政施策の役割整理を行う。` },
+      { purpose: `保険・法務会計`, name: `市民活動総合保障制度／ボランティア保険／レク保険`, note: `活動中の事故・怪我への備え。登録団体の事故対策には総合保障制度や民間ボランティア保険、観察会等には参加者実費のレク保険を案内。` },
+      { purpose: `保険・法務会計`, name: `ＮＰＯ法人会計基準ハンドブック／みんなで使おうNPO法人会計基準`, note: `事業別・管理部門別の帳簿整理や、通帳を分けずに出入りを明確化する方法など、任意団体・NPOの会計整備に使える標準資料。` },
+      { purpose: `保険・法務会計`, name: `TVAC 法務・会計税務専門相談（弁護士・公認会計士/税理士）`, note: `未払金・リースのあるNPO法人の解散や総会開催の法務判断（日向寺司弁護士）、持続化給付金・協力金の会計処理や税務延長（内藤純氏）の専門窓口。` }
+    ];
+
+    // =========================================================================
+    // 3. DATA: ALL 59 SOURCE CONSULTATION CASES (H26-R6 + TVAC)
+    // =========================================================================
+    const ARCHIVE_DATA = [
+      { id: `c-01`, era: `H26〜H27`, date: `H26.4.23`, category: `地域連携・行政`, title: `企業のCSR活動・店内イベントと地域コミュニティづくり`, activity: `コーヒー店の店内催し（キッズパーティ・読み聞かせ）、被災地・生産地支援等`, ask: `地域の店として有意義なCSR、場を活用した市民団体との連携、事業設定`, advice: `商品ポイントによる資金支援、市民活動ガイドブックや「まいふな」・森のシティ街づくり協議会との連携、情報ステーションや小学校総合学習との協働、コミュニティボード活用を提案。`, issue: `限られた店内スペースと店舗経営をどう共存させるか。` },
+      { id: `c-02`, era: `H26〜H27`, date: `H26①`, category: `会員・人材`, title: `地域活動支援センター2型の立ち上げ（人材3名確保・設立直後会計）`, activity: `障害者の日中活動を支援する地域活動支援センター2型（将来は就労継続支援B・A型）`, ask: `事業登録に必要な非常勤職員3名の確保、NPO設立直後の運営・会計面`, advice: `ハローワークに加えチラシ・HP・情報ネット発信、病院・関連施設での募集、週1回の施設無料開放、会計ソフト・社労士検討、県税事務所・市民税課への法人設立届出を案内。`, issue: `現在1人で書類・手続きを担っており、事業拡大時の運営・継続体制が課題。` },
+      { id: `c-03`, era: `H26〜H27`, date: `H26.6.25`, category: `広報・周知`, title: `メンタルストレス・健康講演の自治会連携と周知方法`, activity: `個人・団体向けメンタルストレスカウンセリング、ヘルスケア・食育講演`, ask: `自治会・町会へのアプローチ方法、活動内容の広域周知`, advice: `船橋市の約850自治会窓口である自治振興課（要申告）を案内。全市でなく前原西等に絞り、敬老会・社協・老人ホーム・企業へ提案。情報ネット活用とチラシに「参加費無料」のアピールを助言。`, issue: `情報発信不足のため、町会に限らず多様な先から徐々に活動を広げる必要。` },
+      { id: `c-04`, era: `H26〜H27`, date: `H26.6.25`, category: `場所・安全・食`, title: `松ヶ丘の個人所有ビル空き店舗を活用したカフェ・居場所づくり`, activity: `不動産・廃棄物事業者が個人所有の空き店舗を活用しカフェで地域活性化したい`, ask: `人材確保の声掛け先、事業運営方法、シャッター通り改善`, advice: `地域の志ある人材の掘り起こしや有償ボランティア、ガイドブック掲載団体との接触、共感者で非営利団体を結成すれば補助金やサポセン登録（配架・情報ネット）が使えることを説明。`, issue: `株式会社として進めるか、共感者を募り市民活動団体として行うかの選択とチラシ改善。` },
+      { id: `c-05`, era: `H26〜H27`, date: `H26②`, category: `資金・会計`, title: `マイボトル運動の広報・活動資金・県レベルへの展開`, activity: `給水スポットで水を汲むエコ推進、ペットボトル削減、7〜9月熱中症対策強化`, ask: `サポート施設増加の広報、交通費・備品費の調達、県レベル展開`, advice: `横浜で協力する大手企業（スターバックス・上島珈琲等）とのCSR折衝、ゴミ量データ提示、わずかな会費設定、公募型支援事業（交通費対象外）、千葉県水道局やウォーキング団体へのPRを提案。`, issue: `行政を巻き込むには一定の実績づくりと、持続的な資金面の充実が必要。` },
+      { id: `c-06`, era: `H26〜H27`, date: `H26③`, category: `会員・人材`, title: `地域活動支援センター2型・職員採用（第2回：物件契約後の欠員）`, activity: `東中山駅徒歩2分の一軒家（家賃10万・初期40万）を賃貸借契約済み`, ask: `残り2名の非常勤職員確保（うち1名ドクターストップで辞退）`, advice: `無資格・未経験者も可とし団体内掘り起こしを提案。求職者は応募前にネットで調べるためチラシ・サポセン配架・情報ネット掲載が差を生むこと、経理人材に定年退職者の起用を提案。`, issue: `家賃が既に発生しており、開所遅延による残り1名の内定辞退リスクもあるため早期確保が必要。` },
+      { id: `c-07`, era: `H26〜H27`, date: `H26④`, category: `会員・人材`, title: `地域活動支援センター2型・職員採用（第3回：コストを抑えた求人）`, activity: `地域活動支援センター2型の開設準備継続`, ask: `朝日新聞折込3,000部を実施したが残り2名が未確保`, advice: `サポセン掲示や知人などお金のかからない求人、隣接する市川市での募集、相談者が持つ精神保健福祉士協会での声掛け、一人で抱えず「一緒にやっていこう」と思える共感者探しを提案。`, issue: `月額家賃10万円が発生中のため、低コストでの採用と事務負担の分散が急務。` },
+      { id: `c-08`, era: `H26〜H27`, date: `H26⑤`, category: `場所・安全・食`, title: `築40年自宅を開放して老人施設にするためのNPO法人探し`, activity: `車イス対応リフォーム済の現居を開放し、自身は転居して老人施設にしたい`, ask: `老人施設を運営するNPO法人の紹介・探し方`, advice: `市内グループホーム一覧を配布しNPO運営は少ないこと、担当は高齢者福祉課であることを説明。NPOでも費用はかかるため営利含む比較、通所施設への幅広げ、ケアマネ情報網活用と詳細契約を助言。`, issue: `約1年後の開放に向け、備品活用希望等の条件面の妥協点設定と近隣関係への配慮が鍵。` },
+      { id: `c-09`, era: `H26〜H27`, date: `H26⑥`, category: `広報・周知`, title: `マイボトル運動のチラシ配架先と公募型支援事業の要件確認`, activity: `給水スポット12か所展開、マイボトル推進`, ask: `チラシ設置場所、資金不足で企画を動かせない、公募型支援事業について`, advice: `残り11か所の給水スポットや市川・松戸支援センターへの配架確認（利用規定注意）、スマホ地図、会員6名への分担、みんなの掲示板を案内。公募型支援は要件・審査があり、規約と事業具体化が先決と説明。`, issue: `実働2名への負担が大きく、思いが先行しているため団体内協議と地道な協力者探しが必要。` },
+      { id: `c-10`, era: `H26〜H27`, date: `H26⑦`, category: `広報・周知`, title: `御成街道ゴミ拾い駅伝実行委員会の連携拡大と集客回復`, activity: `御成街道でゴミ拾いしながらタスキリレー（第1回80名→前回4名に減少）`, ask: `地域の町会・他団体との連携、イベント広報の改善`, advice: `市後援・ゴミ置場は解決済み。委員長決定とサポセン登録、各市サポセンや東部公民館配架、「街に花と緑の会」・歴史/まち歩き団体・東金高校・中山学園（まるごみ船橋）連携、チラシ具体化を提案。`, issue: `広範囲企画の定着には5年程度かかり、「駅伝」と「ゴミ拾い」どちらを軸にするか委員会内整理が必要。` },
+      { id: `c-11`, era: `H26〜H27`, date: `H26⑧`, category: `会員・人材`, title: `三番瀬フィールドミュージアム事業のネットワーク構築難`, activity: `県立中央博物館と連携した親子自然環境観察会・展示・講演会`, ask: `事業推進力となる緊密なネットワークが構築できていない`, advice: `事務局要員を最初から探すのは難しく、同じ人が複数団体に属し固定化しがち。子ども・福祉など異質な団体との共催イベントや外国人会員の参加が起爆剤になり得ることを共有。`, issue: `既存団体同士の情報共有と、異質な新しい団体との接点づくりが発展の鍵。` },
+      { id: `c-12`, era: `H26〜H27`, date: `H26⑨`, category: `場所・安全・食`, title: `空き家等を活用した認知症カフェの実現性と持続可能性`, activity: `元介護・IT職で父の介護を機に勉強中。アプリで異世代交流も狙う`, ask: `介護予防総合事業としての空き家認知症カフェの実現性・持続性、担当課確認`, advice: `「市が管理する空き家」は無いこと、名称が誤解を招く可能性、商店街空き店舗等で賃借料を安くする重要性、メニューと負担のバランス、コーディネート人材、包括支援課連携と立上時補助金を案内。`, issue: `1人での事業展開は困難なため協力者確保と低家賃・適正負担の収支設計が必要。` },
+      { id: `c-13`, era: `H26〜H27`, date: `H26⑩`, category: `地域連携・行政`, title: `多肉植物による防草対策の地域展開と行政への相談`, activity: `習志野台団地11街区管理組合で「安・楽・長」の多肉植物防草対策をモデル実施`, ask: `将来的に公道でも活動したい。既存団体から話を聞き団体立上げを学びたい`, advice: `「街に花と緑の会」「船橋花いっぱいの会」・環境フェアを紹介。道路管理課へ1人で相談しても難しいため、管理組合だけでなく自治会協力を仰ぎ、実績を作って団体として折衝するよう助言。`, issue: `現場作業と記録を1人で担う負担が大きいため、仲間増員と自治会・行政協議が課題。` },
+      { id: `c-14`, era: `H26〜H27`, date: `H26⑪`, category: `資金・会計`, title: `森林整備NPOの定款・役員報酬・社員資格・その他事業`, activity: `船橋市郊外の小さな森林の整備を行うNPO法人（規約検討委員会設置）`, ask: `監事・理事の給与受給、定款の日常用語化、入会研修期間、薪販売の区分`, advice: `①役員でも一般従事者と同じ労働分の給与は支給可（県Q&A配布）、②定款「総理」変更は県認証に時間要、③入会研修期間は不当条件にあたらない、④主たる事業補填の薪販売は会計区分不要と回答。`, issue: `実際の定款・運営規定変更には総会での議決が必要。` },
+      { id: `c-15`, era: `H26〜H27`, date: `H26⑫`, category: `設立・法人格`, title: `地域向けIT・パソコン講師団体の立ち上げ`, activity: `IT職経験を活かし30〜50代主婦等にPC指導、将来は他団体サイト受託も目標`, ask: `メンバー募集、規約制定、会費設定、会計、窓口電話番号の扱い`, advice: `立上時の規約はゆるやかでよく（補助金申込がなければ不要）、スタッフ/利用/賛助会員の設計、インとアウトのバランス、公募型支援、千葉なのはなSITA紹介、小規模団体は個人携帯窓口が多い旨説明。`, issue: `団体立ち上げ後、活動を維持できる収益構造の構築が課題。` },
+      { id: `c-16`, era: `H26〜H27`, date: `H26⑬`, category: `総会・危機・SHG`, title: `小学生オリエンテーリング協会の会員減少と存続危機`, activity: `H23まで年4回大会実施も、小学校長の前会長退会と会員退会で実働5名・活動停止`, ask: `解散はもったいないがどう存続させるか、NPO法人化すべきか`, advice: `集まれる範囲で集まり、議案素案を案内文に添えて委任状を得やすくすることを提案。NPO法人化は事務負担が大きく法人税均等割課税（申請で減免）もある点に注意。会長1人で悩まず会員共有が先決。`, issue: `まずは集まれるメンバーで今後の活動方針を検討すること（Skype会議練習希望あり）。` },
+      { id: `c-17`, era: `H26〜H27`, date: `H26⑭`, category: `場所・安全・食`, title: `高根木戸でのご近所カフェ開設とベトナム衣類支援`, activity: `商工会議所会員。亡母の店舗間取り家屋を活用したいが和式トイレ改修300万円`, ask: `トイレ改修費やベトナム送料の工面、利用できる補助金はあるか`, advice: `市民協働課にも個人向け補助金はなく、団体向け支援のみ（任意団体も対象）と説明。コミュニティサロンあまやどり、ファイバーリサイクル団体、市民活動Q&A、推進イベントを案内。`, issue: `3月オープンに向け、コミュニティカフェの運営ノウハウ習得と仲間づくりが必要。` },
+      { id: `c-18`, era: `H26〜H27`, date: `H26⑮`, category: `会員・人材`, title: `3月退職予定者の適性と能力に合ったボランティア参加相談`, activity: `小応援団・スクールガード、専門学校・大学講師、歴史研究経験あり`, ask: `飽きやすい性格だが役に立つ活動をしたい（リーダーにはあまり向いていない）`, advice: `市民活動情報ネット案内、参加は1〜2団体を推奨。食文化・キャリア教育・マッチング支援団体、寺子屋的塾・放課後子ども教室・消費生活モニターを紹介。`, issue: `エネルギーはあるため、経験のない新分野も含めまず参加し、立ち上げなら仲間募集が必要。` },
+      { id: `c-19`, era: `H26〜H27`, date: `H26⑯`, category: `資金・会計`, title: `訪問福祉美容NPOの寄付体制づくりと資金確保`, activity: `ヘアーサロン経営と訪問美容、定休日に母子ホーム等の子どもを無料カット`, ask: `善意だけでは続かないため寄付体制・資金確保、個人かNPOか、地域還元`, advice: `思いが一緒の人がいれば団体の方がよく新発想も生まれる。クラファン・補助金・NPO向け融資ガイド・賛助会員を案内。1万円寄付で500円券20枚配布時は会計透明性が必須。コミュニティビジネスを提案。`, issue: `活動を広げるため、一般の人にも分かる広報・宣伝の強化が必要。` },
+      { id: `c-20`, era: `H26〜H27`, date: `H26⑰`, category: `設立・法人格`, title: `設立15年NPOの新規地域事業とスタッフとの温度差`, activity: `都・県委託の福祉サービス第三者評価が収益柱のNPO法人理事長`, ask: `コモディティ化を危惧し地域密着の新規事業（介護予防等）を行いたいがスタッフが消極的`, advice: `介護予防等は看護師・介護士・ケアマネ協会との連携と「仲間」が不可欠。千葉NPOクラブで事例を聞くことや、効率面から別組織・別支部創設も一案と提案。`, issue: `第三者評価を収益柱として維持しつつ、スタッフとの共通認識形成と仲間増員が肝要。` },
+      { id: `c-21`, era: `H26〜H27`, date: `H26⑱`, category: `地域連携・行政`, title: `公益社団法人（自衛隊OB約250名）の新公益事業と保険`, activity: `防災・防犯や機械整備・重機運転など多様な技術を持つOB組織の船橋支部`, ask: `公益社団法人支部として新しい公益事業を始める際の手続き・運用・事故対策`, advice: `「市民力発見サイト」での技術PR、「ボランティアガイドブック」からのノウハウ吸収、活動中の事故対策に「市民活動総合保障制度」および民間ボランティア保険を案内。`, issue: `本部・団体会議に諮ったうえで、具体的な事業案・参加希望者を整理して再相談。` },
+      { id: `c-22`, era: `H26〜H27`, date: `H26⑲`, category: `広報・周知`, title: `公民館・児童ホーム工作団体の人材不足とチラシ改善`, activity: `紙芝居・ミニ絵本・お店屋さんごっこ。イオン黄色レシート助成活用`, ask: `会員7名中実働1名（2名病気、現役、高齢、受験生）で人材不足。年会費1,200円で辞退例`, advice: `5cm×5cm文字のみのチラシをサポセン他団体チラシを参考に改善・配架、10月開始の市民力発見サイト活用、学びあい交流会（テーマ「会員」）への参加を提案。`, issue: `団体内での会員不足再検討と、伝わる情報発信の強化が必要。` },
+      { id: `c-23`, era: `H26〜H27`, date: `H27夏頃`, category: `場所・安全・食`, title: `夏休み「子ども食堂」の立ち上げ（場所・資金・メニュー・資格）`, activity: `貧困家庭報道を機に海神小近くの建替予定教会で週1回から給食を提供したい（9人来談）`, ask: `会場・資金・栄養メニュー・子どもへの知らせ方・必要な資格`, advice: `7月目標ロードマップ作成、個人情報とプライド配慮（凧作り等の口コミ、行政から個人情報は出ないが職員案内相談は可）、近隣スーパー連携、練馬・要町見学、保健所衛生指導課・営業許可・食品衛生責任者（栄養士）案内。`, issue: `海神地区の地域ニーズ（独居高齢者等）や名称検討、9人のメンバー間プラン策定と先行団体視察。` },
+      { id: `c-24`, era: `H26〜H27`, date: `H27頃`, category: `会員・人材`, title: `45歳・平日休みのボランティア探し（一歩が踏み出せない）`, activity: `母の介護7年・ヘルパー2級保有、不定休の嘱託職員。福祉・まちづくり関心`, ask: `お金をかけず平日休みに40〜50代の多い所でボランティアを始めたい`, advice: `ボランティアセンターのお知らせ・ガイドブック・市民力発見サイト（約500団体）を案内。準備を完璧にせず施設見学や有償ボランティアから「歩きながら」始めること、年齢層を限定しないことを助言。`, issue: `度々の相談にもかかわらず実行に至っていないため、まず気になる施設で1回体験すること。` },
+      { id: `c-25`, era: `H26〜H27`, date: `H27.5後`, category: `場所・安全・食`, title: `男女平等上映会の会場費節約と運営（映画貸出料3万円の負担）`, activity: `現役・退職高校教諭ら月1回集まり上映会・学習会（会員13名中実働5〜6名）`, ask: `原資皆無のため会場費を節約したい（勤労市民センターは負担）`, advice: `勤労市民センターより公民館が安く、社会教育関係団体登録で半額（視聴覚室あり）。男女共同参画センター利用や「ふなばし女性会議」交流、会則作成、広報ふなばし掲載、タイトル工夫を提案。`, issue: `男女共同参画センター訪問による情報収集・交流と、会費見直し・補助金活用の検討。` },
+      { id: `c-26`, era: `H28〜R2`, date: `H28頃`, category: `会員・人材`, title: `水彩画サークルの新入会員減少・高齢化・後継者対策`, activity: `公民館での水彩画教室と年2回の市民ギャラリー作品展（70代41%・60代50%）`, ask: `市民大学同窓会会員の減少、補助金半減、会員高齢化、役員なり手不足`, advice: `市民力発見サイトでの活動・募集発信、他団体とのイベント交流、学びあい交流会の過去ワークショップ資料提供と参加を案内（チラシ配布により一般会員5名含む7名増の実績あり）。`, issue: `情報発信と他団体交流を継続し、一般層からの会員増と後継者育成につなげる。` },
+      { id: `c-27`, era: `H28〜R2`, date: `H28頃`, category: `広報・周知`, title: `シニア向けパソコン教室の公民館サークル増と広報手段`, activity: `SITA有資格者中心で3公民館（坪井・習志野台・八千代緑ヶ丘）のサークルへ講師派遣`, ask: `新たにパソコンサークルを作りたいが広報手段と手続きが分からない`, advice: `新規サークルを作ってもらうより、HP公開中の各公民館既存PCサークルへ直接PRするのが近道。老人クラブや市民大学パソコン学科、独自講習会からのサークル化、広報ふなばし・みんなの掲示板・地域新聞・SNSを案内。`, issue: `既存パソコンサークルへの直接接触と民間教室との差別化PR。` },
+      { id: `c-28`, era: `H28〜R2`, date: `H28頃`, category: `資金・会計`, title: `持ち出し運営からの脱却と会員間の温度差（デモ活動団体）`, activity: `組織的ストーカー行為への法規制を求める年1回デモ（会員4名・実行委員30名）`, ask: `①資金難（のぼり・拡声器等持ち出し）、②人材難、③会員間認識差と関連団体不和`, advice: `持ち出し運営は続かないため会費・賛助会員・寄付・クラファン・企業協賛と会計報告体制を提案。講演会等で一般人も巻き込むオープンな入口づくり、イベント時の他団体連携、最低2か月に1回の打合せを助言。`, issue: `持ち出し運営からの脱却と、被害者以外の一般人巻き込み・他団体連携。` },
+      { id: `c-29`, era: `H28〜R2`, date: `H28頃`, category: `会員・人材`, title: `ボランティアの「組織化」における意識のズレとリーダー論`, activity: `スクールガード7年目、放課後子供教室ボランティア2年目（元講師・コンサル）`, ask: `提案しても前進しない。義務と責任あるボランティア組織を作りたい`, advice: `ガチガチに縛るとボランティアをする人がいなくなる点、組織化には同じ価値観の仲間が必要な点、放課後子供教室は行政やコーディネーターのルールに則る必要性を助言。市民力発見サイトで寺子屋的団体を紹介。`, issue: `自身の立ち位置をわきまえ、教養知識の押し付けから「学びの活動姿勢」への意識転換が必要。` },
+      { id: `c-30`, era: `H28〜R2`, date: `H28〜H29`, category: `資金・会計`, title: `被災者交流イベント（会場予約先行）のバス交通費・資金不足`, activity: `老人ホーム慰問・詩吟ボランティア。福島からの避難者・現地団体を招く交流会`, ask: `6/30勤労市民センター予約済だが福島からのバス5〜6台交通費がない。行政援助は？`, advice: `まず被災者ニーズ把握が不可欠。行政の無条件資金援助はなく助成金は審査・対象条件があること、開催日から逆算したスケジュール・資金計画（大型イベントは1年前から）、共催・協賛企業探索、IT得意メンバーへの相談を助言。`, issue: `団体内（総論賛成・各論反対）や実行委員会内の意見交換と逆算スケジュール作成。` },
+      { id: `c-31`, era: `H28〜R2`, date: `H29頃`, category: `設立・法人格`, title: `星観察団体の立ち上げ可否とサポセン登録メリット`, activity: `退職後に望遠鏡で星を見る・撮影・写真展を行う団体を少人数で作りたい`, ask: `市民活動として登録が可能か`, advice: `公益的活動ならサポセン登録可能で、打合せ場所・コピー機・チラシ配架・発見サイト発信が使える。プラネタリウム館「星を見る会」や発見サイト個人登録で仲間探し、公募型支援事業、レク保険を案内。`, issue: `屋外事業のトイレ・駐車場確保と、夜間実施する観察会の安全性確保。` },
+      { id: `c-32`, era: `H28〜R2`, date: `H29頃`, category: `資金・会計`, title: `千葉県受託事業と自主事業の会計処理（通帳を分けるべきか）`, activity: `消費生活相談員のスキルアップ研修・学校での消費者教育（県からの受託へ移行）`, ask: `受託事業を団体会計と分けて記載すべきか、通帳も別にするべきか`, advice: `任意団体に明確基準はないが、A事業・B事業・管理部門と分けると収支が明確になる。通帳は必ずしも別にする必要はなく、どの事業の出し入れか明確ならよい。「NPO法人会計基準ハンドブック」や「みんなで使おうNPO法人会計基準」を紹介。`, issue: `任意団体内で統一した会計処理基準の取り決めを作ること。` },
+      { id: `c-33`, era: `H28〜R2`, date: `H29頃`, category: `設立・法人格`, title: `猫の殺処分ゼロを目指す動物愛護団体の設立と資金・法人格`, activity: `動物愛護センターのミルクボランティア（昨年度35匹殺処分を知り譲渡受け皿に）`, ask: `団体登録の要否、1匹1.5〜1.8万円の資金調達、一般社団法人とNPO法人の違い`, advice: `任意団体なら登録必須ではないがサポセン登録の利点を説明。2人では少ないため仲間集め、賛助会員、CANPAN助成DB、法人格比較表（「NPO法人の手引き」）を提示。相談後サポセン登録済み。`, issue: `活動展開・継続には2人では困難なため、まず仲間を増やすこと。` },
+      { id: `c-34`, era: `H28〜R2`, date: `H29〜H30`, category: `会員・人材`, title: `中途失聴・難聴者支援団体の高齢化・会員減少対策`, activity: `県内（千葉市除く）の聴覚障害者の自立・社会参加支援を約30年継続`, ask: `会員高齢化で退会者が増え会費収入減。聞こえない正会員を増やしたい`, advice: `広報ふなばしけいじ版への掲載、HP工夫、年会費6,000円を高く見せない「月500円」「資料代込」等の表現工夫、市民活動フェア・学びあい交流会への参加、市民活動Q&Aの広報箇所を紹介。`, issue: `急増は難しいため、日頃の活動PRなど地道な周知の継続。` },
+      { id: `c-35`, era: `H28〜R2`, date: `H30頃`, category: `広報・周知`, title: `プレーパーク立ち上げと未浸透ワードの認知拡大`, activity: `誰でも遊べる野外の遊び場（県内37か所・市内実績なし）を行田公園イベントで試したい`, ask: `立ち上げたばかりでどう活動を進めればよいか`, advice: `会員2名では限界のため募集・他団体協働（「船橋パパ会」等）と「会則」整備を助言。まず「プレーパーク」という言葉・意義を知ってもらうため、市民力発見サイトと都市計画課「みんなの掲示板」で5/12イベント周知を提案。`, issue: `5/12イベントを通じて雰囲気を伝え、協力会員を増やすこと。` },
+      { id: `c-36`, era: `H28〜R2`, date: `H30頃`, category: `会員・人材`, title: `約250世帯町会の役員高齢化と会長への事務集中対策`, activity: `1965年開発の戸建中心町会（60歳以上多数、単身者・外国人入居者も）。役員約20名`, ask: `役員高齢化により夏祭り・防災訓練の負担が増大（補助金申請10件も会長集中）`, advice: `活動範囲の見直し・省力化、会長業務の他役員への分担と女性役員登用による活性化を提案。市民団体「船橋SLネットワーク」等との防災訓練協働（ガイドブックの地域提供サービス欄活用）や近隣町会との夏祭り合同開催を提案。`, issue: `活動の省力化と市民活動団体との協働について町会内で検討する。` },
+      { id: `c-37`, era: `H28〜R2`, date: `H30頃`, category: `広報・周知`, title: `切手図鑑をデジタル化して30人同時にスクリーン投影したい`, activity: `2歳〜小学生向け公民館イベントで切手図鑑3冊を展示`, ask: `写真撮影は光が反射し、家庭用スキャナは1頁10MBで重くなる。きれいに投影したい`, advice: `写真よりスキャニングが適しており、通常解像度・画素数に落とせば10MBにはならないはず。コンビニ複合機や外付けHDDの活用、スマホ撮影検証、IT分野で活動する他団体への相談を提案。`, issue: `適切な解像度でのスキャニング方式の検証。` },
+      { id: `c-38`, era: `H28〜R2`, date: `H30頃`, category: `広報・周知`, title: `子どもの自殺防止・色彩鑑定の個人活動からの脱却`, activity: `海老川親水市民まつり絵画教室講師、色彩鑑定ボランティアで絵のSOSを発見`, ask: `自殺防止活動を多くの人に知ってもらい広めたい（現在1人活動）`, advice: `一般に3〜5人の賛同者がいないと広がらない。絵画教室と切り離し「自殺防止・いじめ問題」を前面に出した団体を立ち上げ、サポセン登録でチラシ配架し「SOS発見」等のキャッチフレーズを強調するよう提案。`, issue: `個人活動の限界を超えるため、賛同者を集めて団体発足すること。` },
+      { id: `c-39`, era: `H28〜R2`, date: `H30頃`, category: `広報・周知`, title: `終活セミナーの地域公民館展開とチラシ配架先拡大`, activity: `勤労市民センターで年5〜6回終活セミナー（20〜40人参加）と終活無料相談会`, ask: `高齢者が通いやすい自治会・公民館での出前開催と地域掲示板等の配架先`, advice: `公民館登録によるネット予約、みんなの掲示板、自治会連絡協議会、健康政策課・地域福祉課・包括支援課・地区社協への配架相談、チラシに「個別相談対応」「無料」記載、ミニコミ紙、市民活動フェアブース出展を提案。`, issue: `公民館・掲示板・各課それぞれの利用要件・基準に沿った個別手続き。` },
+      { id: `c-40`, era: `H28〜R2`, date: `H30頃`, category: `地域連携・行政`, title: `長野で行っている小児病棟支援を船橋・千葉でも始めたい`, activity: `ガラス細工等のワークショップ売上を長野県立こども病院へ寄付（千葉会員は本人のみ）`, ask: `千葉県立こども病院等の支援や恩返しの受け口を船橋で何から始めればよいか`, advice: `継続には仲間と周知が不可欠。サポセン登録によるラック・掲示板利用、「市民まつり」「健康まつり」「地区社協福祉まつり」「市民活動フェア（2月第1土曜）」出展、同様の支援団体「金平糖」記事（ふなばしご）を紹介。`, issue: `まず商工会議所やサポセン・HPなどやりやすい方法で周囲に活動を知ってもらう。` },
+      { id: `c-41`, era: `H28〜R2`, date: `H30頃`, category: `広報・周知`, title: `夜間スクエアダンスの若年層・勤め帰り向けPR`, activity: `毎週火曜夜に中央公民館で活動（体験会7名→発見サイト経由1名入会）`, ask: `若い世代・お勤め帰りに楽しさを伝え会員を増やす広報方策`, advice: `市民活動フェアのステージ・ブースで「無料体験会」チラシを積極配布。チラシに「会員の声」「仮申込書」「気軽に参加」キャッチコピー・動画URLを載せ、健康まつり等への参加やHP/SNS・動画活用を提案。`, issue: `チラシのみの広報の限界を超えるため、ITツール・動画公開を工夫すること。` },
+      { id: `c-42`, era: `H28〜R2`, date: `H30頃`, category: `場所・安全・食`, title: `55歳以上シニア劇団の立ち上げと70〜80人規模会場`, activity: `三番瀬やアンデルセン公園を題材に健康・認知症防止の市民劇団を作りたい`, ask: `賛同者集めと、70〜80人入れる公民館・劇場など活動場所の確保`, advice: `会員3,000人超の「ふなばし演劇鑑賞会」への賛同者相談や市川市のシニア劇団へのノウハウ照会を提案。一定の実績がないと行政支援は難しいため、まず社会教育関係団体登録（使用料半額）で公民館等を活用するよう助言。`, issue: `まず賛同者を集め、公民館を拠点に輪を広げて実績を積むこと。` },
+      { id: `c-43`, era: `H28〜R2`, date: `H30頃`, category: `広報・周知`, title: `認知症カフェ立ち上げ時の地域広報とボランティア募集`, activity: `施設入所者と地域のつながりを確保するため認知症カフェを開設したい`, ask: `地域での広報とボランティアの募集方法`, advice: `地域内の薬局へのポスター掲示相談、自治振興課で自治会長データを得て直接相談、夏のボランティア体験の受け入れ施設参加、包括支援課所管のメール配信「オレンジネット」での募集を提案。`, issue: `薬局・自治会長への相談を通じた地域周知とボランティア確保。` },
+      { id: `c-44`, era: `H28〜R2`, date: `H31/R1頃`, category: `会員・人材`, title: `森の手入れ・探鳥会の参加者増と会計担当の後任募集`, activity: `会員50名で森の手入れと月1回の探鳥会（毎回2〜5名に固定化・高齢化）`, ask: `①探鳥会の参加者増、②事務負担の大きい会計担当者の後任募集`, advice: `①しいたけ栽培BBQや子供向けブランコ製作など魅力的な企画、会報へのボランティア募集記事追加とチラシデザイン見直し・ラック配架、町会回覧板連携、ボランティアサロンふなばし交流。②「会計担当」と直球で募ると身構えられるのでまず「会員募集」から。`, issue: `会員募集の周知方法の見直しと他団体との合同開催の前向きな検討。` },
+      { id: `c-45`, era: `H28〜R2`, date: `R1頃`, category: `会員・人材`, title: `個人による青少年向け朗読ボランティアの情報収集`, activity: `福島復興ボラを機に朗読会に1年所属。団体活動とは別に個人でも若年層向けに活動したい`, ask: `青少年を対象にした朗読ボランティアの実情と始め方`, advice: `日本点字図書館（高田馬場）での情報収集、幼少期から視覚障がいのある人は点字を読める場合が多い一方、日本語学生など朗読を必要とする層へニーズを広げてみることを提案。関連資料を提供。`, issue: `守備範囲が広いため活動の方向性を整理し、個人ではなく団体での活動も検討。` },
+      { id: `c-46`, era: `H28〜R2`, date: `R1頃`, category: `地域連携・行政`, title: `49年続いた夏祭り中止に伴う町会の子ども向け事業`, activity: `250世帯・役員80歳前後中心の町会。他市で高齢スタッフ倒壊を聞き夏祭り中止決定`, ask: `役員でできる範囲の子ども向け事業（図書カード配布案など）と子ども人数把握`, advice: `ガイドブックから自治会協力可の団体（「NPOまちアート・夢虫」「船橋スーパー竹とんぼの会」「ボーイスカウト船橋第17団」）を抜粋紹介、町丁別・年代別人口統計を提供。図書カードは不評なこともあり100円程度のおもちゃ等を提案。`, issue: `市民活動団体の協力を得て事業を実施することについて町会内で検討。` },
+      { id: `c-47`, era: `H28〜R2`, date: `R1頃`, category: `資金・会計`, title: `ミクロネシア連邦と日本の高校生交流事業の資金調達`, activity: `市立船橋高校・企業協力で3回実施（高校生2名受入に約130万円）も資金不足で休止中`, ask: `事業実施のための資金調達段取りと民間企業等の支援情報`, advice: `交流参加高校生が卒業後に国の機関等に就労し同国の発展に寄与しているという「貴団体ならではの独自性・流れ」や経費を整理すれば財団・企業補助金に適うことを伝え、日本財団「CANPAN」を紹介。`, issue: `補助金申請の準備として、団体事業の特色と成果を整理すること。` },
+      { id: `c-48`, era: `H28〜R2`, date: `R1頃`, category: `地域連携・行政`, title: `ホームレス支援の地域団体情報と行政の巡回状況`, activity: `仕事をしながら見回り支援、市川市受託団体と連絡するもフードバンクからは目的違いで物資不可`, ask: `船橋市内で巡回・生活支援する個人・団体とのつながりと行政の現状`, advice: `船橋市の担当は地域福祉課で3か月毎に84地点を巡回し、健康相談・食事確認・生活保護申請勧奨（食料・水・蚊取り線香・軍手差入等）を実施していることを説明。ガイドブック掲載の「特定非営利活動法人ディープデモクラシー・センター」を紹介。`, issue: `引き続き関係先・行政情報の収集を行うこと。` },
+      { id: `c-49`, era: `H28〜R2`, date: `R1.12.12`, category: `会員・人材`, title: `援農・遊休農地活用団体の高齢化と会員増加策`, activity: `援農・自主耕作（70代会員増、令和2年4月から援農以外の活動に参加できる準会員枠創設）`, ask: `会員数伸び悩み・高齢化の中での広報手段と仕組みづくり`, advice: `市講座の受講者増だけでなく「準会員」として自主耕作など楽しめる体験を入口にして正会員増へつなぐ視点、初級コース新設、高校・大学実習生受入など若年層アプローチ、市広報依存からHP・SNS活用への転換を提案。`, issue: `準会員の増加への注力と広報手段の見直し。` },
+      { id: `c-50`, era: `H28〜R2`, date: `R2.1.21`, category: `総会・危機・SHG`, title: `ウォークラリー協会の解散危機と「コマ図」作成技術継承`, activity: `毎回150名参加の大会を運営。役員7名中5名が解散主張（うち4名がコマ図熟練者）、2名が存続希望`, ask: `残り1年の継続期間にどう運営方針と体制を立て直すか`, advice: `コマ図作成体験会・養成講座の開催、スキル習得メリットの整理と周知、レクリエーション協会への協力依頼、同種団体との横のつながりづくりを提案。`, issue: `コマ図作成者の確保と、解散派役員との調整。` },
+      { id: `c-51`, era: `H28〜R2`, date: `R2.2.13`, category: `広報・周知`, title: `湿地生態系フィールドトリップ（年3回）の広報・掲示場所`, activity: `小学生対象に年3回（6・8・10月、各30〜50名）湿地案内。個人ガイドも検討中`, ask: `広報の仕方とチラシの掲示場所`, advice: `公民館でのミニ講座・勉強会による関心喚起、サポセン掲示板・ラック、谷津干潟の事務所、みんなの掲示板への掲示、環境フェア・夏のボランティア体験会参加、町会・自治会掲示板の使用交渉を提案。`, issue: `広報手段のさらなる検討。` },
+      { id: `c-52`, era: `H28〜R2`, date: `R2.2.13`, category: `場所・安全・食`, title: `小4〜中学生の安心できる放課後の居場所づくり`, activity: `放課後ルーム等に従事経験あり。自宅を居場所として提供する仕組み等を構想`, ask: `放課後にフラフラしている高学年・中学生の居場所をどう作るか`, advice: `行政施策（放課後ルーム・船っ子教室・児童ホーム）の整理、賛同者・仲間の人的ネットワーク形成、自宅限定せず町会・自治会館の検討、保護者理解の働きかけ、児童・民生委員との協力、「いなぎFFネットワーク」「認定NPO法人ほっとスペース・つき」を紹介。`, issue: `賛同者・仲間との連携と今後の方向性検討。` },
+      { id: `c-53`, era: `H28〜R2`, date: `R2頃`, category: `資金・会計`, title: `ホタル鑑賞会（毎年1,000人超）の支援元解散後の資金確保`, activity: `海老川源流の川掃除・ホタル幼虫育成・6月鑑賞会（経費約17万：幼虫10万・レク5万・チラシ2万）`, ask: `立上げ元だった地元ライオンズクラブ解散後、ホタルを買う資金がない`, advice: `寄付を募る「里親制度」に加え、会費など安定収入源の必要性を説明。市民協働課の「市民公益活動公募型支援事業（令和3年度分）」を紹介し、11月末締切に向けた申請書類書き方の個別相談を約束。`, issue: `短期的には申請に向けた決算書等資料整備、長期的には支援金なしでも回せる会費等の工夫。` },
+      { id: `c-54`, era: `R3〜R6`, date: `R3〜R6`, category: `地域連携・行政`, title: `どんぐり苗木の植樹先・街路樹マス可否・会員募集`, activity: `東日本大震災を機に宮脇式防潮林整備（種採取・苗木育成、子ども植樹体験）`, ask: `植樹先（「三番瀬海浜公園」「街路樹マス」等の可否）、会員募集、会費設定`, advice: `①三番瀬海浜公園は指定管理事業者へ問合（植樹可能地が多く交渉の価値あり）、②一般公園は公園緑地課へ問合、③街路樹マスは植樹不可と回答。会員募集は地道な広報と「夏のボランティア体験事業」での団体周知を提案。`, issue: `各管理者との植樹先協議と体験事業を通じた会員増。` },
+      { id: `c-55`, era: `TVAC`, date: `2020.2–2021.3`, category: `総会・危機・SHG`, title: `コロナ禍での活動休止判断・今だからできること・多様なNPOのお悩み`, activity: `NPO法人・ボランティアグループ・当事者団体からのコロナ関連相談全般`, ask: `活動ができない・見通しが立たない、助成金、法人運営、会員、事務所、ボランティアの悩み`, advice: `「必要な活動なのに」と苦渋の決断で普段の活動を休止した団体の取り組みを紹介しつつ、運営面・活動面の多様な相談に対する整理と「今だからできること」の視点を提示。`, issue: `状況変化に応じた活動継続・休止の判断と情報共有。` },
+      { id: `c-56`, era: `TVAC`, date: `TVAC Q&A`, category: `総会・危機・SHG`, title: `NPO法人の総会「集まらなくても開催できる？」＆事業報告書等の提出期限`, activity: `3〜4月以降に集中するNPO法人の機関運営・法定書類提出に関する相談`, ask: `密集回避のため総会・理事会を実際に集まらずに開催できるか／事業報告書等の提出が遅れても大丈夫か`, advice: `総会・理事会は実際に集まらなくても開催・決議する方法があり、法務専門相談（日向寺司弁護士）の事例も参照。事業報告書等の提出が遅れそうな場合の手続きポイントを案内。`, issue: `定款規定の確認と、遅延見込み時の所轄庁への早めの確認。` },
+      { id: `c-57`, era: `TVAC`, date: `TVAC Q&A`, category: `総会・危機・SHG`, title: `活動休止中の会費の集め方＆「支援策、うちはどれが使えるの？」`, activity: `活動休止に伴い会員が減少する中での会費維持・給付金等の探索`, ask: `こんな時どうやって会費を集めればいいか／給付金・補助金・協力金のうちNPOが使えるものは？`, advice: `「会員・会費の減少」を避けるため会員制度・会費の目的・集め方・金額・会員とのコミュニケーションを再考。多様な支援策からNPO法人が条件を満たせば対象となるものを探す「おおまかなポイント」を案内。`, issue: `会員との対話継続と、該当支援策の適用条件確認。` },
+      { id: `c-58`, era: `TVAC`, date: `TVAC 専門相談`, category: `総会・危機・SHG`, title: `法務専門相談（解散・総会）＆会計・税務専門相談（給付金会計・申告延長）`, activity: `TVAC専門相談担当による法的・会計税務上の具体的事例回答`, ask: `未払金・リースのあるNPO法人の解散／総会開催方法／持続化給付金・協力金の会計処理／税務申告延長`, advice: `法務は日向寺司氏（弁護士）が解散・総会事例を回答、会計税務は内藤純氏（公認会計士・税理士）が持続化給付金・東京都感染拡大防止協力金等の会計処理と税務申告延長を回答。`, issue: `法務・税務の個別判断は自己判断せず専門相談担当へ接続。` },
+      { id: `c-59`, era: `TVAC`, date: `TVAC SHG`, category: `総会・危機・SHG`, title: `セルフヘルプグループ（SHG）・当事者活動の今とオンライン活用`, activity: `セルフヘルプグループ・当事者団体`, ask: `新型コロナのSHGへの影響と、オンラインツール活用・当事者ミーティングの進め方`, advice: `SHGへの影響を踏まえ、オンライン活用・ツールの使い方、当事者ミーティングにおけるオンライン活用のポイント、未来を志向したこれからの当事者活動の模索を紹介。`, issue: `オンライン環境への適応と安全な当事者ミーティングの場の維持。` }
+    ];
+
+    // =========================================================================
+    // 4. DATA: TRIAGE STAGES (for Counselor Navigator)
+    // =========================================================================
+    const TRIAGE_STAGES = {
+      startup: {
+        title: `フェーズ1：個人・立ち上げ前`,
+        summary: `まずは1人で抱え込まず「3〜5人の共感者探し」と「ゆるやかな任意団体」から始めるのが鉄則です。`,
+        questions: [
+          `一緒に動ける仲間・賛同者は現在何名いますか？（2名以下なら仲間募集が最優先）`,
+          `最初からNPO法人格が本当に必要ですか？（均等割や事務負担の理解確認）`,
+          `既存の類似団体（ガイドブック・市民力発見サイト）の活動を見学・交流しましたか？`
+        ],
+        tools: `サポセン利用登録／市民力発見サイト（個人・団体）／夏のボランティア体験／ガイドブック`,
+        qaJump: `qa-01`
+      },
+      running: {
+        title: `フェーズ2：運営中・壁に直面`,
+        summary: `会員減少・広報不振・持ち出し運営の解消には、「低い入口（体験・準会員）」と「複数財源」が有効です。`,
+        questions: [
+          `チラシに「具体的内容」「無料・体験」「申込方法」「会員の声」が書かれていますか？`,
+          `正会員や役員（会計等）をいきなり募集して敷居を上げていませんか？`,
+          `持ち出し運営から脱却し、会費・賛助会員・寄付・助成金の収支設計ができていますか？`
+        ],
+        tools: `広報ふなばしけいじ版／みんなの掲示板／CANPAN助成DB／学びあい交流会／市民活動フェア`,
+        qaJump: `qa-02`
+      },
+      expand: {
+        title: `フェーズ3：事業拡大・地域/行政連携`,
+        summary: `自治会・行政交渉や食・屋外事業では、エリア絞り込み・適切な担当課・法令許可と保険を先に押さえます。`,
+        questions: [
+          `町会・自治会との連携は、自治振興課や地区社協を通じて地域を絞って相談していますか？`,
+          `行政交渉や公的場所の利用（公民館半額・公園・保健所許可）の要件を確認しましたか？`,
+          `活動中の事故・食品衛生に備える保険（総合保障制度・レク保険）に加入していますか？`
+        ],
+        tools: `自治振興課／公民館（社会教育関係団体）／保健所衛生指導課／公園緑地課／市民活動総合保障制度`,
+        qaJump: `qa-05`
+      },
+      crisis: {
+        title: `フェーズ4：休止・危機・総会・オンライン化`,
+        summary: `総会や報告書の遅延、解散、給付金会計は、定款確認のうえ早期に所轄庁や法務・会計専門家へ繋ぎます。`,
+        questions: [
+          `定款で総会・理事会の「書面表決・オンライン・みなし決議」がどう定められていますか？`,
+          `活動休止中も会員とのコミュニケーションを保ち、会費・制度の見直しを検討していますか？`,
+          `未払金・リースのある解散や給付金の会計・税務申告は専門相談へ繋ぐ必要がありますか？`
+        ],
+        tools: `TVAC相談Q&A／法務専門相談（弁護士）／会計・税務専門相談（公認会計士・税理士）／所轄庁窓口`,
+        qaJump: `qa-11`
+      }
+    };
+
+    // =========================================================================
+    // 5. STATE & PERSISTENCE (notebookAppApi)
+    // =========================================================================
+    const CATEGORIES = [
+      `すべて`,
+      `設立・法人格`,
+      `広報・周知`,
+      `会員・人材`,
+      `資金・会計`,
+      `地域連携・行政`,
+      `場所・安全・食`,
+      `総会・危機・SHG`
+    ];
+
+    let appState = {
+      pinnedIds: [],
+      checkedItems: {},
+      memoText: ``,
+      activeStage: `startup`
+    };
+
+    let uiFilter = {
+      search: ``,
+      category: `すべて`,
+      pinnedOnly: false,
+      dirPurpose: `all`,
+      era: `all`,
+      chartCategory: `all`,
+      expandedQa: { 'qa-01': true, 'qa-02': true },
+      expandedCases: {}
+    };
+
+    let trendChart = null;
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        showFeedback(`状態保存中にエラーが発生しました。再度お試しください。`, true);
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              pinnedIds: Array.isArray(saved.pinnedIds) ? saved.pinnedIds : [],
+              checkedItems: saved.checkedItems && typeof saved.checkedItems === `object` ? saved.checkedItems : {},
+              memoText: typeof saved.memoText === `string` ? saved.memoText : ``,
+              activeStage: typeof saved.activeStage === `string` && TRIAGE_STAGES[saved.activeStage] ? saved.activeStage : `startup`
+            };
+          }
+        }
+      } catch (err) {
+        // Proceed cleanly with default state
+      }
+    }
+
+    function showFeedback(message, isError) {
+      const el = document.getElementById(`notepad-feedback`);
+      if (!el) return;
+      el.textContent = message;
+      if (isError) {
+        el.classList.add(`is-error`);
+      } else {
+        el.classList.remove(`is-error`);
+      }
+    }
+
+    // =========================================================================
+    // 6. ESCAPE HTML HELPER
+    // =========================================================================
+    function escapeHtml(str) {
+      if (typeof str !== `string`) return ``;
+      return str
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    // =========================================================================
+    // 7. RENDER FUNCTIONS
+    // =========================================================================
+    function renderCategoryFilters() {
+      const bar = document.getElementById(`category-filter-bar`);
+      if (!bar) return;
+      const html = CATEGORIES.map(cat => {
+        const count = cat === `すべて`
+          ? QA_DATA.length
+          : QA_DATA.filter(q => q.category === cat).length;
+        const activeClass = uiFilter.category === cat ? ` is-active` : ``;
+        return `<button type="button" class="filter-btn${activeClass}" onclick="selectCategory('${escapeHtml(cat)}')">
+          <span>${escapeHtml(cat)}</span>
+          <span class="filter-count">(${count})</span>
+        </button>`;
+      }).join(``);
+      bar.innerHTML = html;
+    }
+
+    function matchesSearch(textFields, query) {
+      if (!query) return true;
+      const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const haystack = textFields.join(` `).toLowerCase();
+      return terms.every(term => haystack.includes(term));
+    }
+
+    function renderQaList() {
+      const container = document.getElementById(`qa-list-container`);
+      const countEl = document.getElementById(`qa-result-count`);
+      if (!container) return;
+
+      const filtered = QA_DATA.filter(item => {
+        if (uiFilter.category !== `すべて` && item.category !== uiFilter.category) return false;
+        if (uiFilter.pinnedOnly && !appState.pinnedIds.includes(item.id)) return false;
+        const fields = [
+          item.question,
+          item.summary,
+          item.category,
+          item.sourceTag,
+          item.resources,
+          item.caution,
+          ...item.checklist,
+          ...item.answers
+        ];
+        return matchesSearch(fields, uiFilter.search);
+      });
+
+      if (countEl) {
+        countEl.textContent = `${filtered.length} / ${QA_DATA.length} テーマを表示中`;
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">
+          <strong>条件に一致する代表的なQ&amp;Aがありません。</strong>
+          <p style="margin:0;">検索語句や分野フィルタ、または「ピン留めのみ表示」の切り替えを見直してください。</p>
+          <div><button type="button" class="button button--secondary button--compact" onclick="clearAllFilters()">条件をクリアする</button></div>
+        </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const isOpen = Boolean(uiFilter.expandedQa[item.id]);
+        const isPinned = appState.pinnedIds.includes(item.id);
+        const checklistHtml = item.checklist.map((chk, idx) => {
+          const chkKey = `${item.id}_${idx}`;
+          const isChecked = Boolean(appState.checkedItems[chkKey]);
+          return `<li>
+            <label class="checklist-label">
+              <input type="checkbox" class="checklist-input" ${isChecked ? `checked` : ``} onchange="toggleChecklist('${item.id}', ${idx}, this.checked)">
+              <span class="checklist-text${isChecked ? ` is-checked` : ``}">${escapeHtml(chk)}</span>
+            </label>
+          </li>`;
+        }).join(``);
+
+        const answersHtml = item.answers.map(ans => `<li>${ans}</li>`).join(``);
+
+        return `<article class="qa-item" id="card-${item.id}">
+          <div class="qa-header">
+            <div class="qa-title-group">
+              <span class="step-badge" aria-hidden="true">${escapeHtml(item.num)}</span>
+              <div style="flex: 1;">
+                <div class="qa-meta-row">
+                  <span class="status-tag">${escapeHtml(item.category)}</span>
+                  <span class="status-tag status-tag--neutral">${escapeHtml(item.sourceTag)}</span>
+                  <span class="field-hint">関連実例 ${item.relatedCaseIds.length}件</span>
+                </div>
+                <button type="button" class="qa-question-btn" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleQaDetail('${item.id}')">
+                  ${escapeHtml(item.question)}
+                </button>
+                <p class="qa-summary">${escapeHtml(item.summary)}</p>
+              </div>
+            </div>
+            <div class="qa-controls">
+              <button
+                type="button"
+                class="button button--secondary button--compact"
+                aria-pressed="${isPinned ? `true` : `false`}"
+                onclick="togglePin('${item.id}')"
+              >
+                <i data-lucide="bookmark" width="14" height="14" aria-hidden="true"></i>
+                <span>${isPinned ? `ピン済` : `ピン留め`}</span>
+              </button>
+              <button
+                type="button"
+                class="button button--secondary button--compact"
+                aria-expanded="${isOpen ? `true` : `false`}"
+                onclick="toggleQaDetail('${item.id}')"
+              >
+                <span>${isOpen ? `閉じる` : `詳細`}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="qa-body" ${isOpen ? `` : `hidden`}>
+            <div class="inset-box">
+              <p class="inset-box-title">相談員が確認すべき聞き取りポイント（チェック可）</p>
+              <ul class="checklist-ul">${checklistHtml}</ul>
+            </div>
+
+            <div>
+              <h3>回答の要点・具体的な提案（A）</h3>
+              <ul class="answer-list">${answersHtml}</ul>
+            </div>
+
+            <div class="two-col-detail">
+              <div>
+                <p class="detail-block-title">案内できる制度・窓口・ツール</p>
+                <p class="detail-block-body">${escapeHtml(item.resources)}</p>
+              </div>
+              <div>
+                <p class="detail-block-title">注意点・よくある落とし穴</p>
+                <p class="detail-block-body">${escapeHtml(item.caution)}</p>
+              </div>
+            </div>
+
+            <div class="related-cases-row">
+              <span class="field-hint" style="font-weight:700;">関連する過去相談事例：</span>
+              ${item.relatedCaseIds.map(cid => {
+                const found = ARCHIVE_DATA.find(c => c.id === cid);
+                const label = found ? `${found.date} ${found.title.slice(0, 18)}…` : cid;
+                return `<button type="button" class="button button--secondary button--compact" onclick="jumpToCase('${cid}')">${escapeHtml(label)}</button>`;
+              }).join(``)}
+            </div>
+          </div>
+        </article>`;
+      }).join(``);
+
+      refreshIcons();
+    }
+
+    function renderDirectory() {
+      const tbody = document.getElementById(`directory-tbody`);
+      if (!tbody) return;
+
+      const filtered = DIRECTORY_DATA.filter(row => {
+        if (uiFilter.dirPurpose !== `all` && row.purpose !== uiFilter.dirPurpose) return false;
+        return matchesSearch([row.purpose, row.name, row.note], uiFilter.search);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="3">該当する案内先がありません。検索条件または用途フィルタを変更してください。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(row => `<tr>
+        <td style="white-space:nowrap;"><span class="status-tag status-tag--neutral">${escapeHtml(row.purpose)}</span></td>
+        <td style="font-weight:700; min-width: 210px;">${escapeHtml(row.name)}</td>
+        <td>${escapeHtml(row.note)}</td>
+      </tr>`).join(``);
+    }
+
+    function renderArchive() {
+      const tbody = document.getElementById(`archive-tbody`);
+      const countEl = document.getElementById(`archive-result-count`);
+      const emptyEl = document.getElementById(`archive-empty`);
+      if (!tbody) return;
+
+      const filtered = ARCHIVE_DATA.filter(c => {
+        if (uiFilter.era !== `all` && c.era !== uiFilter.era) return false;
+        if (uiFilter.category !== `すべて` && c.category !== uiFilter.category) return false;
+        if (uiFilter.chartCategory !== `all` && c.category !== uiFilter.chartCategory) return false;
+        return matchesSearch([c.date, c.era, c.category, c.title, c.activity, c.ask, c.advice, c.issue], uiFilter.search);
+      });
+
+      if (countEl) {
+        const extra = uiFilter.chartCategory !== `all` ? `（グラフ選択：${uiFilter.chartCategory}）` : ``;
+        countEl.textContent = `${filtered.length} / ${ARCHIVE_DATA.length} 件を表示中${extra}（行タイトルをクリックすると記録詳細を展開できます）`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = ``;
+        if (emptyEl) emptyEl.hidden = false;
+        return;
+      }
+      if (emptyEl) emptyEl.hidden = true;
+
+      tbody.innerHTML = filtered.map(c => {
+        const isOpen = Boolean(uiFilter.expandedCases[c.id]);
+        const detailHtml = isOpen ? `<div class="case-detail-panel">
+          <div><strong>活動内容：</strong>${escapeHtml(c.activity)}</div>
+          <div><strong>相談したいこと：</strong>${escapeHtml(c.ask)}</div>
+          <div><strong>相談内容・アドバイス：</strong>${escapeHtml(c.advice)}</div>
+          <div><strong>今後の課題・要点：</strong>${escapeHtml(c.issue)}</div>
+        </div>` : ``;
+
+        return `<tr id="row-${c.id}">
+          <td style="white-space:nowrap;">
+            <div style="font-weight:700;">${escapeHtml(c.date)}</div>
+            <div class="field-hint">${escapeHtml(c.era)}</div>
+          </td>
+          <td style="white-space:nowrap;"><span class="status-tag">${escapeHtml(c.category)}</span></td>
+          <td>
+            <button type="button" class="case-row-btn" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleCaseDetail('${c.id}')">
+              ${escapeHtml(c.title)}
+            </button>
+            ${detailHtml}
+          </td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function renderTriage() {
+      const btns = document.querySelectorAll(`.stage-btn`);
+      btns.forEach(btn => {
+        if (btn.dataset.stage === appState.activeStage) {
+          btn.classList.add(`is-active`);
+        } else {
+          btn.classList.remove(`is-active`);
+        }
+      });
+
+      const out = document.getElementById(`triage-output`);
+      if (!out) return;
+      const stage = TRIAGE_STAGES[appState.activeStage] || TRIAGE_STAGES.startup;
+      const qaTarget = QA_DATA.find(q => q.id === stage.qaJump);
+
+      out.innerHTML = `
+        <h3 style="margin:0;">${escapeHtml(stage.title)}</h3>
+        <p style="margin:0; font-size:0.9375rem;">${escapeHtml(stage.summary)}</p>
+        <div>
+          <p class="detail-block-title">最初に確認すべき3つの質問</p>
+          <ol class="answer-list" style="font-size:0.875rem; padding-left: var(--space-lg);">
+            ${stage.questions.map(q => `<li>${escapeHtml(q)}</li>`).join(``)}
+          </ol>
+        </div>
+        <div>
+          <p class="detail-block-title">優先案内ツール・窓口</p>
+          <p style="margin:0; font-size:0.875rem; font-weight:700;">${escapeHtml(stage.tools)}</p>
+        </div>
+        ${qaTarget ? `<div>
+          <button type="button" class="button button--secondary button--compact" onclick="jumpToQa('${qaTarget.id}')">
+            関連ガイド「${escapeHtml(qaTarget.num)}」を開く
+          </button>
+        </div>` : ``}
+      `;
+    }
+
+    function renderPinnedSidebar() {
+      const kpiEl = document.getElementById(`kpi-pinned-count`);
+      const listEl = document.getElementById(`pinned-list`);
+      const emptyEl = document.getElementById(`pinned-empty-msg`);
+      const memoEl = document.getElementById(`counselor-memo`);
+
+      if (kpiEl) kpiEl.textContent = `${appState.pinnedIds.length} 件`;
+      if (memoEl && memoEl.value !== appState.memoText) {
+        memoEl.value = appState.memoText;
+      }
+
+      if (!listEl || !emptyEl) return;
+      if (appState.pinnedIds.length === 0) {
+        emptyEl.hidden = false;
+        listEl.innerHTML = ``;
+        return;
+      }
+
+      emptyEl.hidden = true;
+      listEl.innerHTML = appState.pinnedIds.map(id => {
+        const qa = QA_DATA.find(q => q.id === id);
+        if (!qa) return ``;
+        return `<li class="pinned-item">
+          <button type="button" class="case-row-btn" onclick="jumpToQa('${qa.id}')">${escapeHtml(qa.num)} ${escapeHtml(qa.category)}</button>
+          <button type="button" class="button button--secondary button--compact" onclick="togglePin('${qa.id}')" aria-label="ピン解除">解除</button>
+        </li>`;
+      }).join(``);
+    }
+
+    function renderChart() {
+      const canvas = document.getElementById(`consultTrendChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const c1 = styles.getPropertyValue(`--data-1`).trim();
+      const c2 = styles.getPropertyValue(`--data-2`).trim();
+      const c3 = styles.getPropertyValue(`--data-3`).trim();
+      const c4 = styles.getPropertyValue(`--data-4`).trim();
+      const cText = styles.getPropertyValue(`--on-surface`).trim();
+      const cGrid = styles.getPropertyValue(`--outline-variant`).trim();
+
+      const chartCategories = CATEGORIES.filter(c => c !== `すべて`);
+      const municipalCases = ARCHIVE_DATA.filter(c => c.era !== `TVAC`);
+      const counts = chartCategories.map(cat => municipalCases.filter(c => c.category === cat).length);
+      const colors = chartCategories.map((_, idx) => [c1, c2, c3, c4, c1, c2, c3][idx % 7]);
+
+      if (trendChart) {
+        trendChart.destroy();
+      }
+
+      trendChart = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: chartCategories,
+          datasets: [{
+            label: `収録窓口相談件数（H26〜R6：計54件）`,
+            data: counts,
+            backgroundColor: colors,
+            borderRadius: 0,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: function (evt, elements) {
+            if (elements && elements.length > 0) {
+              const idx = elements[0].index;
+              const selectedCat = chartCategories[idx];
+              filterArchiveByChart(selectedCat);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: cText,
+              cornerRadius: 0,
+              callbacks: {
+                label: function (ctx) {
+                  return ` ${ctx.parsed.x} 件（クリックで下の一覧を絞り込み）`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 2,
+                color: cText,
+                font: { weight: `700` }
+              },
+              grid: {
+                color: cGrid
+              },
+              border: {
+                color: cText,
+                width: 2
+              }
+            },
+            y: {
+              ticks: {
+                color: cText,
+                font: { weight: `700`, size: 13 }
+              },
+              grid: {
+                display: false
+              },
+              border: {
+                color: cText,
+                width: 2
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 8. INTERACTION HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function handleSearchInput(val) {
+      uiFilter.search = val || ``;
+      renderQaList();
+      renderDirectory();
+      renderArchive();
+    }
+
+    function selectCategory(cat) {
+      uiFilter.category = cat;
+      uiFilter.chartCategory = `all`;
+      renderCategoryFilters();
+      renderQaList();
+      renderArchive();
+    }
+
+    function togglePinnedOnly() {
+      uiFilter.pinnedOnly = !uiFilter.pinnedOnly;
+      const btn = document.getElementById(`btn-toggle-pinned-only`);
+      if (btn) {
+        btn.setAttribute(`aria-pressed`, uiFilter.pinnedOnly ? `true` : `false`);
+      }
+      renderQaList();
+    }
+
+    function clearAllFilters() {
+      uiFilter.search = ``;
+      uiFilter.category = `すべて`;
+      uiFilter.pinnedOnly = false;
+      uiFilter.dirPurpose = `all`;
+      uiFilter.era = `all`;
+      uiFilter.chartCategory = `all`;
+
+      const searchEl = document.getElementById(`global-search`);
+      if (searchEl) searchEl.value = ``;
+      const pinBtn = document.getElementById(`btn-toggle-pinned-only`);
+      if (pinBtn) pinBtn.setAttribute(`aria-pressed`, `false`);
+      const dirEl = document.getElementById(`dir-purpose-filter`);
+      if (dirEl) dirEl.value = `all`;
+      const eraEl = document.getElementById(`archive-era-filter`);
+      if (eraEl) eraEl.value = `all`;
+
+      renderCategoryFilters();
+      renderQaList();
+      renderDirectory();
+      renderArchive();
+    }
+
+    function toggleQaDetail(id) {
+      uiFilter.expandedQa[id] = !uiFilter.expandedQa[id];
+      renderQaList();
+    }
+
+    function expandAllQa(expand) {
+      QA_DATA.forEach(item => {
+        uiFilter.expandedQa[item.id] = Boolean(expand);
+      });
+      renderQaList();
+    }
+
+    function togglePin(id) {
+      const idx = appState.pinnedIds.indexOf(id);
+      if (idx >= 0) {
+        appState.pinnedIds.splice(idx, 1);
+      } else {
+        appState.pinnedIds.push(id);
+      }
+      renderQaList();
+      renderPinnedSidebar();
+      persistState();
+    }
+
+    function toggleChecklist(qaId, chkIndex, checked) {
+      const key = `${qaId}_${chkIndex}`;
+      if (checked) {
+        appState.checkedItems[key] = true;
+      } else {
+        delete appState.checkedItems[key];
+      }
+      renderQaList();
+      persistState();
+    }
+
+    function handleDirectoryFilter(val) {
+      uiFilter.dirPurpose = val || `all`;
+      renderDirectory();
+    }
+
+    function handleEraFilter(val) {
+      uiFilter.era = val || `all`;
+      renderArchive();
+    }
+
+    function filterArchiveByChart(cat) {
+      uiFilter.chartCategory = cat || `all`;
+      renderArchive();
+      if (cat && cat !== `all`) {
+        const target = document.getElementById(`sec-archive`);
+        if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function toggleCaseDetail(id) {
+      uiFilter.expandedCases[id] = !uiFilter.expandedCases[id];
+      renderArchive();
+    }
+
+    function jumpToCase(caseId) {
+      uiFilter.era = `all`;
+      uiFilter.category = `すべて`;
+      uiFilter.chartCategory = `all`;
+      uiFilter.search = ``;
+      const searchEl = document.getElementById(`global-search`);
+      if (searchEl) searchEl.value = ``;
+      const eraEl = document.getElementById(`archive-era-filter`);
+      if (eraEl) eraEl.value = `all`;
+      uiFilter.expandedCases[caseId] = true;
+
+      renderCategoryFilters();
+      renderQaList();
+      renderDirectory();
+      renderArchive();
+
+      const row = document.getElementById(`row-${caseId}`);
+      if (row) {
+        row.scrollIntoView({ behavior: `smooth`, block: `center` });
+      }
+    }
+
+    function jumpToQa(qaId) {
+      uiFilter.category = `すべて`;
+      uiFilter.pinnedOnly = false;
+      uiFilter.search = ``;
+      const searchEl = document.getElementById(`global-search`);
+      if (searchEl) searchEl.value = ``;
+      const pinBtn = document.getElementById(`btn-toggle-pinned-only`);
+      if (pinBtn) pinBtn.setAttribute(`aria-pressed`, `false`);
+      uiFilter.expandedQa[qaId] = true;
+
+      renderCategoryFilters();
+      renderQaList();
+
+      const card = document.getElementById(`card-${qaId}`);
+      if (card) {
+        card.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    function selectTriageStage(stageKey) {
+      if (!TRIAGE_STAGES[stageKey]) return;
+      appState.activeStage = stageKey;
+      renderTriage();
+      persistState();
+    }
+
+    function handleMemoInput(val) {
+      appState.memoText = val || ``;
+      showFeedback(``, false);
+      persistState();
+    }
+
+    function exportCounselorNotes() {
+      const pinnedLines = appState.pinnedIds.map(id => {
+        const qa = QA_DATA.find(q => q.id === id);
+        return qa ? `・[${qa.num}] ${qa.question}` : ``;
+      }).filter(Boolean);
+
+      const checkedLines = Object.keys(appState.checkedItems).map(key => {
+        const parts = key.split(`_`);
+        const qa = QA_DATA.find(q => q.id === parts[0]);
+        const idx = parseInt(parts[1], 10);
+        if (qa && qa.checklist[idx]) {
+          return `・[${qa.num}] 確認済：${qa.checklist[idx]}`;
+        }
+        return ``;
+      }).filter(Boolean);
+
+      const content = [
+        `市民活動・NPO相談対応ハンドブック｜相談員メモ出力`,
+        `==================================================`,
+        `【ピン留めしたQ&A】`,
+        pinnedLines.length > 0 ? pinnedLines.join(`\n`) : `（なし）`,
+        ``,
+        `【確認済み聞き取りポイント】`,
+        checkedLines.length > 0 ? checkedLines.join(`\n`) : `（なし）`,
+        ``,
+        `【窓口対応メモ】`,
+        appState.memoText ? appState.memoText : `（入力なし）`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `civic_consultation_memo.txt`
+        });
+        showFeedback(`対応メモ（civic_consultation_memo.txt）を出力しました。`, false);
+      } else {
+        showFeedback(`出力APIが利用できません。内容をコピーしてご利用ください。`, true);
+      }
+    }
+
+    function handleResetState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `もう一度押すとすべて初期化します`;
+        showFeedback(`初期化を実行する場合は、上のボタンを再度クリックしてください。`, false);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="trash-2" width="16" height="16" aria-hidden="true"></i><span>チェック・メモ・ピンを初期化</span>`;
+      appState.pinnedIds = [];
+      appState.checkedItems = {};
+      appState.memoText = ``;
+      appState.activeStage = `startup`;
+      const memoEl = document.getElementById(`counselor-memo`);
+      if (memoEl) memoEl.value = ``;
+      renderQaList();
+      renderPinnedSidebar();
+      renderTriage();
+      persistState();
+      refreshIcons();
+      showFeedback(`チェック項目・メモ・ピン留めを初期化しました。`, false);
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION
+    // =========================================================================
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      await loadPersistedState();
+      renderCategoryFilters();
+      renderQaList();
+      renderDirectory();
+      renderArchive();
+      renderTriage();
+      renderPinnedSidebar();
+      renderChart();
+      refreshIcons();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
